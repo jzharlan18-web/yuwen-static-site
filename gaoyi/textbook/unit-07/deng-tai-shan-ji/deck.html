@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登泰山记 · 不写心情，怎样让人看见风雪与日出（两课时）</title>
+<!--
+  《登泰山记》课堂课件 · 两课时
+  核心问题：姚鼐几乎不写一句心情，怎样用短句和几个动词，让读者看见那场风雪和那轮日出？
+  操作：← → 或 空格 翻页；屏幕左右边缘可点；底部圆点跳转；P 打印。
+  标有「▸ 点击出示」的虚线框：学生先答、教师后点，答案才出现。
+  背诵页按钮：全显 → 隐后句 → 留首字 → 全隐。
+  全部系统字体、离线、无外部依赖。
+-->
+<style>
+  :root{
+    --bg:#0F1B26; --surface:#172838; --ink:#F4EFE4; --muted:#AEBCC7;
+    --accent:#E9C983; --soft:#1E3043; --deco:#43607A; --line:#2C4257;
+    --kai:"Songti SC","STSong","SimSun",serif;
+    --ui:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:var(--bg);overflow:hidden}
+  body{font-family:var(--ui);color:var(--ink)}
+  #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  #canvas{width:1920px;height:1080px;position:relative;transform-origin:center center;overflow:hidden;flex:none}
+  #canvas > section{position:absolute;inset:0;display:none;padding:72px 130px 64px;flex-direction:column}
+  #canvas > section.active{display:flex}
+
+  /* 背景装饰：日轮（沿用 .moon 类名）与山脊／云层线（.wave） */
+  /* 非封面页日轮淡化为背景装饰，避免遮挡页眉右侧文字（验收纪律：浮层必查遮挡） */
+  .moon{position:absolute;top:150px;right:80px;width:120px;height:120px;border-radius:50%;
+    background:var(--accent);opacity:.07;z-index:0}
+  .wave{position:absolute;left:96px;right:96px;height:3px;background:var(--deco);z-index:0}
+  .wave.w1{bottom:96px;opacity:.55}.wave.w2{bottom:70px;opacity:.42;left:150px}
+  .wave.w3{bottom:44px;opacity:.3;right:150px}.wave.w4{bottom:18px;opacity:.2}
+  /* 封面日轮置于右上净区，不压标题正文 */
+  .cover .moon{width:170px;height:170px;top:120px;right:110px;opacity:.8;background:#F0C56B}
+  .body h1,.body .yuan,.body .kicker{max-width:1500px;position:relative;z-index:2}
+
+  .hd{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;
+    padding-bottom:16px;border-bottom:1px solid var(--line);font-size:24px;color:var(--muted);letter-spacing:.05em;flex:none}
+  .hd .ph{color:var(--accent);font-weight:600}
+  .hd .t{font-size:22px;color:var(--muted)}
+  .body{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .kicker{font-size:26px;letter-spacing:.3em;color:var(--accent);margin-bottom:22px}
+  h1{font-size:76px;font-family:var(--kai);line-height:1.15;font-weight:600}
+  h2{font-size:52px;font-family:var(--kai);line-height:1.3;font-weight:600;margin-bottom:28px;color:var(--ink)}
+  h3{font-size:34px;color:var(--accent);margin:18px 0 10px}
+  p,li{font-size:34px;line-height:1.7}
+  .sub{font-size:27px;color:var(--muted);line-height:1.7}
+  .yuan{font-family:var(--kai);font-size:40px;line-height:1.6;color:var(--ink)}
+  .yuan.small{font-size:34px}
+  em{font-style:normal;color:var(--accent);font-weight:600}
+  b{font-weight:600;color:var(--accent)}
+  .gap{height:26px}
+  ul,ol{padding-left:1.2em}
+  li{margin:10px 0}
+
+  /* 点击出示 */
+  .rv{border:2px dashed var(--deco);border-radius:14px;background:var(--soft);
+    padding:22px 30px;margin:18px 0;cursor:pointer;transition:background .2s;min-height:60px;flex:none}
+  .rv .ask{color:var(--muted);font-size:28px}
+  .rv .ans{display:none;font-size:32px;line-height:1.6}
+  .rv.on{background:#20344c;border-color:var(--accent)}
+  .rv.on .ask{display:none}
+  .rv.on .ans{display:block}
+
+  /* 结论带 */
+  .conc{background:var(--soft);border-left:8px solid var(--accent);border-radius:8px;
+    padding:20px 28px;font-size:34px;line-height:1.6;margin-top:20px}
+  .conc .tag{color:var(--accent);font-weight:600;font-size:26px}
+
+  /* 两栏 */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 30px}
+  .col h3{margin-top:0}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .three .col{padding:22px}
+
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;font-size:29px;margin-top:12px}
+  th,td{border:1px solid var(--line);padding:12px 16px;text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--accent);font-weight:600}
+  td.k{color:var(--accent);font-weight:600}
+  .blank{color:var(--accent);border-bottom:2px solid var(--deco);padding:0 10px}
+
+  /* 五环 */
+  .rings{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0}
+  .ring{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:14px 26px;font-size:29px;cursor:pointer;color:var(--ink)}
+  .ring:hover{border-color:var(--accent)}
+  .ring .r-ans{display:none;color:var(--accent);font-family:var(--kai)}
+  .ring.show .r-ans{display:inline;margin-left:12px}
+
+  /* 背诵降支架：点击循环 全显 → 隐后句 → 留首字 → 全隐 → 收起 */
+  .ladder-page h2{font-size:42px;margin-bottom:16px}
+  .ladder-page .conc{font-size:28px;margin-top:14px;padding:14px 24px}
+  .rv.ladder .ans{font-size:24px}
+  .ladder-bar{display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+    margin-bottom:8px;font-size:24px;color:var(--accent)}
+  .ladder-bar .hint{position:static;font-size:23px;color:var(--muted);opacity:1}
+  .ladder-text{font-family:var(--kai);font-size:23px;line-height:1.6;
+    max-height:460px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--deco) transparent}
+  .ladder-text .para{margin:1px 0 6px}
+  .ladder-text .ln{margin-right:4px}
+  .ladder-text .c1{color:var(--accent)}
+  .ladder-text .mask{display:none;color:var(--deco);letter-spacing:1px}
+  .rv.lv2 .ln.even .c1,.rv.lv2 .ln.even .rest{display:none}
+  .rv.lv2 .ln.even .mask{display:inline}
+  .rv.lv3 .ln .rest{display:none}
+  .rv.lv3 .ln .mask{display:inline}
+  .rv.lv4 .ln .c1,.rv.lv4 .ln .rest{display:none}
+  .rv.lv4 .ln .mask{display:inline}
+
+  /* 页码／导航 */
+  #counter{position:fixed;bottom:18px;right:22px;background:rgba(0,0,0,.5);color:#fff;
+    padding:6px 14px;border-radius:999px;font-size:14px;z-index:50;opacity:.7}
+  #dots{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:50}
+  #dots button{width:12px;height:12px;border-radius:50%;border:1px solid var(--muted);
+    background:transparent;cursor:pointer;padding:0}
+  #dots button.on{background:var(--accent);border-color:var(--accent)}
+  .edge{position:fixed;top:0;bottom:0;width:56px;z-index:40;cursor:pointer}
+  .edge.l{left:0}.edge.r{right:0}
+  .hint{position:fixed;top:14px;left:20px;color:var(--muted);font-size:14px;opacity:.6;z-index:50}
+
+  @media print{
+    html,body{overflow:visible;background:#fff;height:auto}
+    #stage{display:block}#canvas{position:static;width:auto;height:auto;transform:none!important}
+    #canvas > section{position:relative;display:flex!important;page-break-after:always;height:100vh}
+    #dots,#counter,.edge,.hint{display:none}
+  }
+
+  /* 重写版：教师讲授块（本课核心，讲透语言） */
+  .lect{background:linear-gradient(180deg,#1B3049,#16263A);border:1px solid var(--deco);
+    border-left:8px solid var(--accent);border-radius:12px;padding:22px 30px;margin:14px 0}
+  .lect .lb{font-size:23px;color:var(--accent);letter-spacing:.12em;font-weight:600;margin-bottom:10px}
+  .lect p{font-size:29px;line-height:1.65}
+  .lect .key{color:var(--accent);font-weight:600;border-bottom:2px solid var(--deco)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px}
+  .steps .st{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+  .steps .st .no{color:var(--accent);font-size:25px;font-weight:600}
+  .steps .st p{font-size:25px;line-height:1.55}
+  .read{background:var(--soft);border:1px dashed var(--accent);border-radius:12px;padding:16px 26px;margin:12px 0}
+  .read .rt{color:var(--accent);font-size:24px;font-weight:600;margin-bottom:8px}
+  .read p{font-size:27px;line-height:1.6}
+  .tagline{display:inline-block;background:var(--soft);border:1px solid var(--deco);border-radius:999px;
+    padding:6px 18px;font-size:23px;color:var(--accent);margin:6px 10px 0 0}
+</style>
+</head>
+<body>
+<div class="hint">← → 翻页 · 点击虚线框出示答案 · P 打印</div>
+<div class="edge l" onclick="go(-1)"></div>
+<div class="edge r" onclick="go(1)"></div>
+<div id="stage"><div id="canvas">
+<!-- 1 封面 -->
+<section class="active cover">
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">高一语文 · 统编必修上册</span><span class="t">2 课时 · 字词细读＋规则归纳</span></div>
+  <div class="body">
+    <div class="kicker">登 泰 山 记</div>
+    <h1>不写一句心情，<br>怎样让人看见风雪与日出？</h1>
+    <div class="gap"></div>
+    <p class="yuan">苍山负雪，明烛天南。<br>日上，正赤如丹，下有红光动摇承之。</p>
+    <div class="conc"><span class="tag">两课时路线　</span>第一课时 · 读「行」（地理起笔、动词链、登顶所见）　→　第二课时 · 读「见」（日出时间链、远点映射、末段短句）＋背诵过关</div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">开课说明</span><span class="t">学完这课，你会多一双眼睛</span></div>
+  <div class="body">
+    <h2>这课不背"情景交融"，学三样具体的东西</h2>
+    <div class="three">
+      <div class="col"><h3>① 字词在做事</h3><p class="sub">"负"把山写成背雪的人，"烛"是名词作动词，"居"让雾停住。不是"写得美"，是哪个字在起作用。</p></div>
+      <div class="col"><h3>② 短句是意义</h3><p class="sub">第 5 段"多／少／无"三到五字一顿，不用连接词、不用抒情语，节奏本身就是静、寒、空。</p></div>
+      <div class="col"><h3>③ 开篇是坐标</h3><p class="sub">第 1 段"最高日观峰，在长城南十五里"不是闲笔，后文坐亭、回视、数里内无树都站在它标的位置上。</p></div>
+    </div>
+    <div class="conc"><span class="tag">底线　</span>说结论，先报字词。答案里没有原文字词的，不算答到。</div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第一课时 · 节点 0</span><span class="t">5′ 前提验收 · 达标 4 词以上</span></div>
+  <div class="body">
+    <h2>先过字词关：6 词注音释义</h2>
+    <div class="rv"><div class="ask">▸ 点击出示：①阳　②限　③磴</div>
+      <div class="ans">阳（yáng）：山南水北为阳。<br>限（xiàn）：界限／门槛，文中指长城关口。<br>磴（dèng）：石阶。</div></div>
+    <div class="rv"><div class="ask">▸ 点击出示：④晦　⑤圜　⑥罅</div>
+      <div class="ans">晦（huì）：农历月末。<br>圜（yuán）：通"圆"。<br>罅（xià）：缝隙。</div></div>
+    <p class="sub">"阳"不要按"太阳"理解，"限"不要按"限制"理解；"圜""罅"字音最易错。齐读第 1 段，听断句。</p>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">全课 · 语境规则</span><span class="t">两条，上板、印任务单</span></div>
+  <div class="body">
+    <h2>读文言的两条规则（本课只用这两条）</h2>
+    <div class="cols">
+      <div class="col"><h3>顺事生成</h3><p class="sub">事情先后怎样发生？<b>这个词或动作落在哪一步</b>？</p><p class="sub">本课落点：第 2 段"乘→历→穿→越→至于"；第 3 段"五鼓→稍见→须臾→日上→回视"。</p></div>
+      <div class="col"><h3>远点映射</h3><p class="sub">隔得较远的两处，<b>哪些词、意象互相照应</b>？后一处怎样发展前一处？</p><p class="sub">本课落点：「雪」六处、「日观」四处；第 1 段"古长城也" ↔ 第 2 段"越长城之限"。</p></div>
+    </div>
+    <div class="conc"><span class="tag">为什么换规则　</span>上一篇《赤壁赋》用"语脉关联＋远点映射"治指代回读；这一篇是游记，学生真正卡住的是<b>动作次序</b>与<b>远处照应</b>。规则要跟文体对位，不是套模板。</div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">第一课时 · 路线</span><span class="t">读「行」· 45′</span></div>
+  <div class="body">
+    <h2>这一课时只做一件事：看姚鼐怎样把路写短</h2>
+    <div class="steps">
+      <div class="st"><div class="no">① 5′</div><p>前提验收：6 词＋齐读第 1 段</p></div>
+      <div class="st"><div class="no">② 8′</div><p>圈第 1 段成对出现的词</p></div>
+      <div class="st"><div class="no">③ 5′</div><p>讲授①：地理的减法与埋坐标</p></div>
+    </div>
+    <div class="steps">
+      <div class="st"><div class="no">④ 10′</div><p>圈动词链＋讲授②：乘、几</p></div>
+      <div class="st"><div class="no">⑤ 12′</div><p>换词比较＋讲授③：负、烛、居</p></div>
+      <div class="st"><div class="no">⑥ 5′</div><p>诵读第 2 段＋第一答案</p></div>
+    </div>
+    <div class="conc"><span class="tag">教师讲授约 14′　</span>全是学生自己够不到的字词机制，不是追问句。</div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第一课时 · 节点 1</span><span class="t">8′ 齐读＋独立圈画</span></div>
+  <div class="body">
+    <h2>第 1 段写地理，一个形容词都没用</h2>
+    <p class="yuan">泰山之阳，汶水<em>西流</em>；其阴，济水<em>东流</em>。阳谷皆入汶，阴谷皆入济。当其南北分者，古长城也。最高日观峰，在长城南十五里。</p>
+    <div class="rv"><div class="ask">▸ 点击出示：圈画参考（先自己圈，再看）</div>
+      <div class="ans">"阳／阴"、"西流／东流"、"阳谷／阴谷"、"入汶／入济"——四组对举；"当其南北分者，古长城也"是"……者，……也"判断句收束。至少圈 2 组。</div></div>
+    <p class="sub">齐读 1′ → 独立圈 3′ → 同桌互看 2′ → 汇报，教师把词写上黑板左列。</p>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">第一课时 · 节点 2</span><span class="t">5′ 教师讲授 ①</span></div>
+  <div class="body">
+    <h2>第 1 段不是闲笔，是给全文装坐标</h2>
+    <div class="lect">
+      <div class="lb">教师讲授 · 第 1 段</div>
+      <p>四句话里没有一个形容词，全靠<span class="key">判断句</span>和<span class="key">对举</span>：方位对举、水系对举、判断句收束。<b>四句把泰山的南北、水系、分界全钉死了，一个"美"字都不用。</b></p>
+      <p>最后 <span class="key">"最高日观峰，在长城南十五里"</span> 看着像多余的地理说明，其实是坐标：后文"与子颍坐日观亭"（第 3 段）、"回视日观以西峰"（第 3 段）、"至日观数里内无树"（第 5 段），都站在这句话标出的位置上。</p>
+      <p><b>开篇一句说明，后来长成全文的支点。</b></p>
+    </div>
+    <div class="conc"><span class="tag">理解检查　</span>"日观峰"在后文哪两处出现？</div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第一课时 · 节点 3</span><span class="t">10′ 圈画＋换词比较</span></div>
+  <div class="body">
+    <h2>四十五里、七千余级，只用了几行</h2>
+    <p class="yuan small">余以乾隆三十九年十二月，自京师<em>乘</em>风雪，<em>历</em>齐河、长清，<em>穿</em>泰山西北谷，<em>越</em>长城之限，<em>至于</em>泰安。……余始循以入，道少半，越中岭，复循西谷，遂至其巅。道中迷雾冰滑，磴<em>几</em>不可登。</p>
+    <div class="rv"><div class="ask">▸ 点击出示：写"走"的动词（先自己圈）</div>
+      <div class="ans">乘 → 历 → 穿 → 越 → 至于；登山一段还有"始循以入 → 道少半 → 越中岭 → 复循西谷 → 遂至其巅"。把"穿""越"都换成"过"，路上有什么就全没了。</div></div>
+    <p class="sub">独立圈 3′ → 换词比较 3′ → 听讲授 4′。</p>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">第一课时 · 节点 3</span><span class="t">教师讲授 ② · 4′</span></div>
+  <div class="body">
+    <h2>路不是被"介绍"出来的，是被动词推出来的</h2>
+    <div class="lect">
+      <div class="lb">教师讲授 · 第 2 段</div>
+      <p><span class="key">"乘风雪"的"乘"不是乘坐，是冒着。</span>一开头就把人放进风雪里。</p>
+      <p>"历→穿→越→至于"一步比一步用力：历是经过，穿是从谷中穿过，越是翻过长城这道"限"（关口），至于才到泰安。<b>四十五里不是被介绍出来的，是被这几个动词推出来的。</b></p>
+      <p>写难只写一句 <span class="key">"磴几不可登"</span>。"几"＝几乎，全段唯一一次写难，还留了余地——毕竟后面"及既上"登上去了。后面那一亮，全靠这一句压着。</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">第一课时 · 节点 4</span><span class="t">12′ 换词比较＋讲授</span></div>
+  <div class="body">
+    <h2>三个字，把静景写成了有动作的东西</h2>
+    <p class="yuan">及既上，苍山<em>负</em>雪，明<em>烛</em>天南。望晚日照城郭，汶水、徂徕如画，而半山<em>居</em>雾若带然。</p>
+    <div class="rv"><div class="ask">▸ 点击出示：三组换词比较的参考</div>
+      <div class="ans"><b>苍山负雪 → 苍山有雪</b>：少了"谁在背"；<b>明烛天南 → 明照天南</b>："烛"是名词作动词，照亮，雪光有来源、有方向；<b>半山居雾 → 半山有雾</b>："居"＝停驻，雾停住不动，才配"若带然"那条静静的带子。</div></div>
+    <p class="sub">独立比较 4′ → 同桌互说 2′ → 听讲授 5′ → 齐读 1′。</p>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第一课时 · 节点 4</span><span class="t">教师讲授 ③ · 5′</span></div>
+  <div class="body">
+    <h2>不写心情，可"及既上"之后忽然一亮</h2>
+    <div class="lect">
+      <div class="lb">教师讲授 · 第 2 段</div>
+      <p><span class="key">"负"＝背负。</span>山本来只是被雪盖着，一个字把山写成<b>主动背着雪的人</b>，静景有了动作。</p>
+      <p><span class="key">"烛"是名词作动词</span>，照亮。"明烛天南"不是"天南很亮"，是<b>雪光把南边的天照亮了</b>——光有来源、有方向、有动作。</p>
+      <p><span class="key">"居"＝停驻。</span>雾本来会飘，一个字让它<b>停住不动</b>，这才配得上"若带然"那条静静的带子。</p>
+      <p>三个字，一个把山写成背负者，一个把雪写成光源，一个把雾写成停住的东西。<b>姚鼐一个心情字不写，登顶那一瞬的松动全在这里。</b></p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">第一课时 · 诵读</span><span class="t">范读 → 练读 → 展示</span></div>
+  <div class="body">
+    <h2>把"压—亮"读出来：语气就是理解</h2>
+    <div class="read"><div class="rt">第 2 段教师范读口气</div>
+      <p>"道中迷雾冰滑，磴几不可登"——压低、放慢；"及既上"——稍顿再扬；"苍山负雪，明烛天南"——放开；"望晚日照城郭……若带然"——放缓收住。</p></div>
+    <div class="rv"><div class="ask">▸ 点击出示：语气从哪里开始变？</div>
+      <div class="ans">从 <em>"及既上"</em> 开始。前面是"几乎登不上"，后面忽然一片雪光；语气跟着这个落差走，读平了就把登顶那一亮读没了。</div></div>
+    <p class="sub">范读 1′ → 全班练读 1′ → 个别展示 2 人 1′ → 写核心问题第一答案 2′。</p>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">第一课时 · 节点 5</span><span class="t">2′ 核心问题第一答案</span></div>
+  <div class="body">
+    <h2>写下第一答案（必须含一个原文字词）</h2>
+    <p class="sub">核心问题：姚鼐几乎不写一句心情，怎样让读者"看见"那场风雪和那轮日出？</p>
+    <div class="rv"><div class="ask">▸ 点击出示：什么叫"含原文字词"</div>
+      <div class="ans">"因为'负'字把山写成背雪的人"、"因为'居'字让雾停住"——√。"因为写得很生动"、"因为情景交融"——不算答到。</div></div>
+    <div class="conc"><span class="tag">留白　</span>第一答案只写半成品，第二课时回看并修正；板书顶端答案线本课不填满。</div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第二课时 · 路线</span><span class="t">读「见」· 45′</span></div>
+  <div class="body">
+    <h2>这一课时看两件事：日出怎么走，雪怎么长</h2>
+    <div class="steps">
+      <div class="st"><div class="no">① 3′</div><p>抽背三环首句</p></div>
+      <div class="st"><div class="no">② 10′</div><p>讲授④：日出时间链与"或"字</p></div>
+      <div class="st"><div class="no">③ 10′</div><p>独立排链＋诵读第 3 段</p></div>
+    </div>
+    <div class="steps">
+      <div class="st"><div class="no">④ 8′</div><p>讲授⑤：短句节奏与取舍存疑</p></div>
+      <div class="st"><div class="no">⑤ 6′</div><p>远点映射：雪六处／日观四处</p></div>
+      <div class="st"><div class="no">⑥ 6′</div><p>课末新语段检测＋终答</p></div>
+    </div>
+    <div class="conc"><span class="tag">教师讲授约 15′　</span>两课时合计约 29′，七处讲授各有原文字词锚点。</div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第二课时 · 节点 6</span><span class="t">3′ 合书抽背</span></div>
+  <div class="body">
+    <h2>报环名，接首句</h2>
+    <div class="rings">
+      <div class="ring" onclick="this.classList.toggle('show')">分水定界<span class="r-ans">泰山之阳，汶水西流</span></div>
+      <div class="ring" onclick="this.classList.toggle('show')">冒雪登山<span class="r-ans">余以乾隆三十九年十二月</span></div>
+      <div class="ring" onclick="this.classList.toggle('show')">既上见雪<span class="r-ans">道中迷雾冰滑，磴几不可登</span></div>
+    </div>
+    <p class="sub">接不出就翻开课文读一遍，再合书。串背只查次序与关键转折，字准交给默写题。</p>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">第二课时 · 节点 7</span><span class="t">10′ 教师讲授 ④</span></div>
+  <div class="body">
+    <h2>日出不是几张照片，是一件事在往前走</h2>
+    <div class="lect">
+      <div class="lb">教师讲授 · 第 3 段</div>
+      <p><b>第一步，时间链：</b><span class="key">"戊申晦，五鼓"</span>是等；"稍见"是刚能看见；"须臾成五采"是一会儿工夫；"日上"是出来了；"回视"是看完转头。<b>五个词把日出写成过程</b>，顺序一动，过程就散了。</p>
+      <p><b>第二步，几个动词：</b>"大风扬积雪击面"的"扬""击"，风是主动的；"亭东自足下皆云漫"的"漫"，云从脚下漫开；"稍见云中白若樗蒱数十立者，山也"是判断句＋比喻，写的是<b>云海里露出的雪顶山尖</b>；<span class="key">"下有红光动摇承之"的"承"＝托举</span>，把红光写成托着太阳的东西。</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">第二课时 · 节点 7</span><span class="t">教师讲授 ④ 续</span></div>
+  <div class="body">
+    <h2>一个"或"字，两处用法；一句"偻"，回扣开篇</h2>
+    <div class="lect">
+      <div class="lb">教师讲授 · 第 3 段</div>
+      <p><span class="key">"或曰，此东海也"的"或"＝有人说。</span>作者没说"这就是东海"，也不反驳——<b>不坐实</b>。"或得日，或否"的"或"是"有的……有的……"。同一个字，一处管传闻，一处管群峰。</p>
+      <p><span class="key">"绛皓驳色"</span>＝照到日的红与没照到的白错杂；<span class="key">"而皆若偻"</span>＝都像弯腰鞠躬，用拟人写群峰低于日观峰——<b>回扣第 1 段"最高日观峰"</b>。</p>
+    </div>
+    <div class="conc"><span class="tag">理解检查　</span>"稍见／须臾／日上"能不能调换顺序？"或曰"的"或"是什么意思？</div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第二课时 · 节点 8</span><span class="t">10′ 独立排链＋诵读</span></div>
+  <div class="body">
+    <h2>把时间链排出来，再把它读出来</h2>
+    <div class="rv"><div class="ask">▸ 点击出示：五个节点（先自己从课文找）</div>
+      <div class="ans">① 等：戊申晦，五鼓　② 刚看见：稍见云中白若樗蒱数十立者，山也　③ 一会儿：须臾成五采　④ 出来了：日上，正赤如丹　⑤ 转头看：回视日观以西峰。"回视"只能排最后——看完才会转头。</div></div>
+    <div class="read"><div class="rt">第 3 段范读口气</div>
+      <p>"大风扬积雪击面"读得紧；"稍见"放轻；"须臾成五采"略扬；"日上，正赤如丹"重而稳；"而皆若偻"放缓收住。</p></div>
+    <p class="sub">独立排链 3′ → 同桌互看 1′ → 范读／练读／展示 5′ → 理解检查 1′。"承""偻"两字各写一句解释。</p>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">第二课时 · 节点 9</span><span class="t">8′ 教师讲授 ⑤</span></div>
+  <div class="body">
+    <h2>末段全是短句，没有一个"我"字、一个"冷"字</h2>
+    <p class="yuan small">山<em>多</em>石，<em>少</em>土。石苍黑色，<em>多</em>平方，<em>少</em>圜。<em>少</em>杂树，<em>多</em>松，生石罅，皆平顶。冰雪，<em>无</em>瀑水，<em>无</em>鸟兽音迹。至日观数里内无树，而雪与人膝齐。</p>
+    <div class="rv"><div class="ask">▸ 点击出示：数一数，圈出反复出现的字</div>
+      <div class="ans">"多／少"三组对举、"无"字连用两次；三到五字一顿，不用连接词、不用抒情语。<b>这个节奏本身就是静、是寒、是空。</b></div></div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第二课时 · 节点 9</span><span class="t">教师讲授 ⑤ · 5′</span></div>
+  <div class="body">
+    <h2>用人的身体量雪：不写心情，心情自见</h2>
+    <div class="lect">
+      <div class="lb">教师讲授 · 第 5 段</div>
+      <p>几乎全是<b>名词性短句</b>，"多／少／无"三组对举，句子短到不能再短，读起来一顿一顿。<b>节奏本身就是静、寒、空。</b></p>
+      <p>"生石罅，皆平顶"：松从石缝里长出来，顶被风雪压平——不写"风很大"，只写树的样子。</p>
+      <p>结尾 <span class="key">"而雪与人膝齐"</span>：<b>用人的身体量雪</b>。从"乘风雪"一路"迷雾冰滑""苍山负雪""扬积雪""冰雪"，到这里雪从背景长成主角，而且有了尺度。比"雪很大"多的是：你能看见一个人站在雪里。</p>
+      <p>本文与《赤壁赋》最不一样的地方：那篇景是情的触发器，这篇景就是记游对象，作者克制着不让景替自己说话。</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">第二课时 · 节点 9</span><span class="t">教师讲授 ⑤ 续</span></div>
+  <div class="body">
+    <h2>没去的、看不清的、不确定的，都明说出来</h2>
+    <div class="lect">
+      <div class="lb">教师讲授 · 第 3、4 段</div>
+      <p><span class="key">"僻不当道者，皆不及往"</span>（第 4 段）——没去的地方明说没去；<span class="key">"其远古刻尽漫失"</span>（第 4 段）——看不清的明说看不清；<span class="key">"或曰，此东海也"</span>（第 3 段）——不确定的不下断语。</p>
+      <p>作者<b>不虚构、不硬答</b>。这既是考据家的诚实，也是我们读文言的证据边界：<b>课文没写的，就答"课文没有"。</b></p>
+    </div>
+    <div class="conc"><span class="tag">理解检查　</span>"雪与人膝齐"比"雪很大"多了什么？</div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">第二课时 · 节点 10</span><span class="t">6′ 远点映射 ①</span></div>
+  <div class="body">
+    <h2>同一个"雪"字，在文中出现了几次？</h2>
+    <div class="rv"><div class="ask">▸ 点击出示：六处（先自己逐段回读圈）</div>
+      <div class="ans">第 2 段"乘风雪"→"道中迷雾冰滑"→"苍山负雪"；第 3 段"大风扬积雪击面"；第 5 段"冰雪"→"雪与人膝齐"。</div></div>
+    <div class="rv"><div class="ask">▸ 点击出示：后一处怎样发展前一处</div>
+      <div class="ans">路上的阻碍（乘风雪、冰滑）→ 登顶的一亮（苍山负雪）→ 扑面的风（扬积雪）→ 满山的空（冰雪）→ 与人齐膝的尺度。<b>同一场雪，从背景长成主角。</b></div></div>
+    <p class="sub">"冰滑"一句无"雪"字，写的是雪后磴滑，算一处推断；只数出五个"雪"字不算错。</p>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第二课时 · 节点 10</span><span class="t">6′ 远点映射 ②</span></div>
+  <div class="body">
+    <h2>同一座"日观"，第 1 段那句说明后来长成了什么</h2>
+    <div class="rv"><div class="ask">▸ 点击出示：四处（先自己找）</div>
+      <div class="ans">第 1 段"最高日观峰，在长城南十五里"→ 第 3 段"与子颍坐日观亭"→ 第 3 段"回视日观以西峰"→ 第 5 段"至日观数里内无树"。</div></div>
+    <div class="rv"><div class="ask">▸ 点击出示：一句发展说明</div>
+      <div class="ans">从一句<b>地理说明</b> → <b>坐亭待日的地方</b> → <b>回视群峰的立足点</b> → <b>数里内无树的范围</b>。第 1 段不是闲笔，是给全文装的坐标。</div></div>
+    <div class="conc"><span class="tag">规则自述　</span>隔得较远的两处互相照应，后一处把前一处发展下去——这叫<b>远点映射</b>。</div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">第二课时 · 节点 11</span><span class="t">4′ 课末新语段检测</span></div>
+  <div class="body">
+    <h2>换一段没读过的文言，还会用规则吗？</h2>
+    <p class="yuan small">晨出寺，循涧西行，得石梁。梁下水声甚急。过梁，折而北，抵半山亭，憩焉。亭外有松，数株皆偃盖。日中登顶，四望皆云；回视来径，涧已如线。薄暮下山，衣袂犹带松风。</p>
+    <div class="rv"><div class="ask">▸ ① 顺事生成：六动作次序＋"憩焉"落在哪一步</div>
+      <div class="ans">出寺→循涧西行→得石梁→过梁折北→抵半山亭（憩焉）→日中登顶→回视→薄暮下山。<b>先到亭才能歇</b>，"憩焉"不能挪前。</div></div>
+    <div class="rv"><div class="ask">▸ ② 远点映射："涧""松"各两处，后一处怎样发展前一处</div>
+      <div class="ans">"涧"：从脚下顺着走的路，变成登高回望时"如线"的一根线——距离变化；"松"：从眼前"偃盖"的树形，变成下山后"衣袂犹带"的风——从看见的变成带着走的。</div></div>
+    <p class="sub">按判断／原文依据／推理三项各记 1 分；先独立提交，反馈后留修订时间。</p>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">第二课时 · 节点 11</span><span class="t">2′ 核心问题终答</span></div>
+  <div class="body">
+    <h2>把第一答案改得更准（仍须含原文字词）</h2>
+    <div class="rv"><div class="ask">▸ 点击出示：参考要点（不要用"白描／情景交融"作答）</div>
+      <div class="ans">"负"把山写成背雪的人，"烛"是名词作动词照亮南天，"居"让雾停住；"承"托举、"偻"写群峰低伏；末段"多／少／无"短句把静与寒写出来；"雪"六处从背景长成"与人膝齐"的尺度。<b>姚鼐不写心情，靠字词让景自己站出来。</b></div></div>
+    <div class="conc"><span class="tag">全课最后一笔　</span>请一位同学上台，把终答写进板书顶端核心问题行——答案里要有原文字词。</div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">背诵 · 五环线索</span><span class="t">全班齐串</span></div>
+  <div class="body">
+    <h2>照五环串背全文（点击环名看首句）</h2>
+    <div class="rings">
+      <div class="ring" onclick="this.classList.toggle('show')">分水定界<span class="r-ans">泰山之阳，汶水西流</span></div>
+      <div class="ring" onclick="this.classList.toggle('show')">冒雪登山<span class="r-ans">余以乾隆三十九年十二月</span></div>
+      <div class="ring" onclick="this.classList.toggle('show')">既上见雪<span class="r-ans">道中迷雾冰滑，磴几不可登</span></div>
+      <div class="ring" onclick="this.classList.toggle('show')">日观待日<span class="r-ans">戊申晦，五鼓</span></div>
+      <div class="ring" onclick="this.classList.toggle('show')">归记山石<span class="r-ans">亭西有岱祠，又有碧霞元君祠</span></div>
+    </div>
+    <p class="sub">▸ 全文四档降支架见下一页（→ 翻页后点击虚线框循环切换）。</p>
+    <div class="rv"><div class="ask">▸ 点击出示：串背怎么判（关键转折）</div>
+      <div class="ans">串背只查<em>次序与关键转折</em>，字准交给默写题。关键转折：①"当其南北分者，古长城也"；②"是月丁未"；③"及既上，苍山负雪"；④"日上，正赤如丹"；⑤"而雪与人膝齐"。</div></div>
+    <div class="conc"><span class="tag">达标　</span>五环名称说全、每环接出首句、次序不乱。</div>
+  </div>
+</section>
+<!-- 27 背诵降支架（全文四档） -->
+<section class="ladder-page">
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">背诵 · 降支架</span><span class="t">全显 → 隐后句 → 留首字 → 全隐</span></div>
+  <div class="body">
+    <h2>点击框内循环四档，每降一档合书背一遍</h2>
+    <div class="rv ladder"><div class="ask">▸ 点击开始：全显 → 隐后句 → 留首字 → 全隐 → 收起</div>
+      <div class="ans">
+        <div class="ladder-bar"><span id="ladderLabel"></span><span class="hint" id="ladderHint"></span></div>
+        <div class="ladder-text" id="ladderText"></div>
+      </div></div>
+    <div class="conc"><span class="tag">用法　</span>全显熟读 → 隐后句看上句接下句 → 留首字接全句 → 全隐只报环名；框内可滚动看全文，卡住就升一档。</div>
+  </div>
+</section>
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">背诵 · 默写自测</span><span class="t">课后 4 题</span></div>
+  <div class="body">
+    <h2>默写 4 题（逐题点击核对）</h2>
+    <div class="rv"><div class="ask">▸ ① 第 1 段以"阳／阴"领起的四句，写出它们（"汶""济"勿误写）。</div><div class="ans">泰山之阳，汶水西流；其阴，济水东流。阳谷皆入汶，阴谷皆入济。<em>易错：汶／济；西流与东流勿写反</em></div></div>
+    <div class="rv"><div class="ask">▸ ② 亭东自足下皆云漫。________。</div><div class="ans">稍见云中白若樗蒱数十立者，山也。<em>易错：稍／樗蒱／立；句末"山也"勿漏</em></div></div>
+    <div class="rv"><div class="ask">▸ ③ 日上，正赤如丹，________。</div><div class="ans">下有红光动摇承之。<em>易错：承勿漏、勿作"乘"；"动摇"勿作"摇动"</em></div></div>
+    <div class="rv"><div class="ask">▸ ④ 第 5 段连用"无"字的三句，写出它们（"瀑"勿误写）。</div><div class="ans">冰雪，无瀑水，无鸟兽音迹。<em>易错：瀑／音迹；两个"无"勿漏一</em></div></div>
+    <p class="sub">判定：错 1 字该句不得分；整卷错 2 字以内订正后过关。"而雪与人膝齐""或曰，此东海也""桐城姚鼐记"改口头追问，不作笔头默写。</p>
+  </div>
+</section>
+<!-- 29 结课 -->
+<section class="cover">
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">收束</span><span class="t">全课最后一笔归学生</span></div>
+  <div class="body">
+    <div class="kicker">回 到 主 问 题</div>
+    <h1>不写一句心情，<br>怎样让人看见风雪与日出？</h1>
+    <div class="gap"></div>
+    <div class="conc"><span class="tag">最后一笔　</span>请一位同学上台，把终答填进板书顶端的核心问题行——答案里要有原文字词，最好是"负""烛""居""承""偻"里的一个。</div>
+    <p class="yuan" style="text-align:center">至日观数里内无树，而雪与人膝齐。</p>
+    <p class="sub" style="text-align:center">带走的是方法：读文言游记，多看一眼动词、短句和远处照应。</p>
+  </div>
+</section>
+</div></div>
+<div id="counter"></div>
+<div id="dots"></div>
+
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('#canvas > section'));
+  var idx = 0, total = sections.length;
+  var dots = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var canvas = document.getElementById('canvas');
+
+  sections.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.title = '第 ' + (i+1) + ' 页';
+    b.addEventListener('click', function(){ show(i); });
+    dots.appendChild(b);
+  });
+
+  function show(i){
+    idx = Math.max(0, Math.min(total-1, i));
+    sections.forEach(function(s, j){ s.classList.toggle('active', j === idx); });
+    Array.prototype.slice.call(dots.children).forEach(function(d, j){ d.classList.toggle('on', j === idx); });
+    counter.textContent = (idx+1) + ' / ' + total;
+    try { location.hash = 'p' + (idx+1); } catch(e){}
+  }
+  window.go = function(d){ show(idx + d); };
+
+  function fit(){
+    var pad = 0;
+    var sw = (window.innerWidth - pad) / 1920;
+    var sh = (window.innerHeight - pad) / 1080;
+    var s = Math.min(sw, sh);
+    canvas.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(total-1); }
+    else if (e.key.toLowerCase() === 'p') { window.print(); }
+  });
+
+  /* 背诵降支架：原文按句拆分，四档逐级遮蔽（内容取《登泰山记》课文原文） */
+  var ladderSrc = [
+    '泰山之阳，汶水西流；其阴，济水东流。阳谷皆入汶，阴谷皆入济。当其南北分者，古长城也。最高日观峰，在长城南十五里。',
+    '余以乾隆三十九年十二月，自京师乘风雪，历齐河、长清，穿泰山西北谷，越长城之限，至于泰安。是月丁未，与知府朱孝纯子颍由南麓登。四十五里，道皆砌石为磴，其级七千有余。泰山正南面有三谷。中谷绕泰安城下，郦道元所谓环水也。余始循以入，道少半，越中岭，复循西谷，遂至其巅。古时登山，循东谷入，道有天门。东谷者，古谓之天门溪水，余所不至也。今所经中岭及山巅，崖限当道者，世皆谓之天门云。道中迷雾冰滑，磴几不可登。及既上，苍山负雪，明烛天南。望晚日照城郭，汶水、徂徕如画，而半山居雾若带然。',
+    '戊申晦，五鼓，与子颍坐日观亭，待日出。大风扬积雪击面。亭东自足下皆云漫。稍见云中白若樗蒱数十立者，山也。极天云一线异色，须臾成五采。日上，正赤如丹，下有红光动摇承之。或曰，此东海也。回视日观以西峰，或得日，或否，绛皓驳色，而皆若偻。',
+    '亭西有岱祠，又有碧霞元君祠。皇帝行宫在碧霞元君祠东。是日观道中石刻，自唐显庆以来，其远古刻尽漫失。僻不当道者，皆不及往。',
+    '山多石，少土。石苍黑色，多平方，少圜。少杂树，多松，生石罅，皆平顶。冰雪，无瀑水，无鸟兽音迹。至日观数里内无树，而雪与人膝齐。桐城姚鼐记。'
+  ];
+  function buildLadder(){
+    var box = document.getElementById('ladderText');
+    if (!box || box.getAttribute('data-built') === '1') return;
+    ladderSrc.forEach(function(para){
+      var pd = document.createElement('div'); pd.className = 'para';
+      var sents = para.match(/[^。？！；]+[。？！；]?/g) || [para];
+      sents.forEach(function(s, si){
+        if (!s) return;
+        var ln = document.createElement('span');
+        ln.className = 'ln' + (si % 2 === 1 ? ' even' : '');
+        var c1 = document.createElement('span'); c1.className = 'c1'; c1.textContent = s.charAt(0);
+        var rest = document.createElement('span'); rest.className = 'rest'; rest.textContent = s.slice(1);
+        var mask = document.createElement('span'); mask.className = 'mask';
+        mask.textContent = '＿'.repeat(Math.min(9, Math.max(3, s.length - 1)));
+        ln.appendChild(c1); ln.appendChild(rest); ln.appendChild(mask);
+        pd.appendChild(ln);
+      });
+      box.appendChild(pd);
+    });
+    box.setAttribute('data-built', '1');
+  }
+  var ladderStep = 0;
+  function ladderClick(rv){
+    ladderStep = (ladderStep + 1) % 5;
+    rv.classList.toggle('on', ladderStep > 0);
+    rv.classList.remove('lv1','lv2','lv3','lv4');
+    if (ladderStep > 0) rv.classList.add('lv' + ladderStep);
+    var names = ['', '全显', '隐后句', '留首字', '全隐'];
+    var tips = ['点击循环：全显 → 隐后句 → 留首字 → 全隐 → 收起',
+      '全文可见，先熟读一遍', '看上句，接下句', '只给每句首字，接完整句', '只剩环名，合书齐串'];
+    var label = document.getElementById('ladderLabel');
+    var hint = document.getElementById('ladderHint');
+    if (label) label.textContent = ladderStep ? ('档 ' + ladderStep + '/4 · ' + names[ladderStep]) : '';
+    if (hint) hint.textContent = tips[ladderStep];
+  }
+  buildLadder();
+
+  /* 点击出示：点击 .rv 区域切换，按钮/环名不误触 */
+  document.addEventListener('click', function(e){
+    var ladder = e.target.closest('.rv.ladder');
+    if (ladder) { ladderClick(ladder); return; }
+    var rv = e.target.closest('.rv');
+    if (rv) { rv.classList.toggle('on'); }
+  });
+
+  var m = /^#p(\d+)$/.exec(location.hash);
+  show(m ? Math.max(0, parseInt(m[1],10)-1) : 0);
+})();
+</script>
+<!-- 课堂白板全站唤起器（发布到 gaoyi/textbook/unit-07/ 后生效；本地双击预览时此脚本 404 不影响课件主体） -->
+<script src="../../../../assets/js/whiteboard-launcher.js"></script>
+</body>
+</html>
