@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赤壁赋（两课时）· 循声入悲与转念之钥</title>
+<!--
+  教师用课件 · 依据 2026-12-01 定稿备课包（01 详案／02 任务单／06 判定手册）
+  操作：← → 或 空格 翻页；屏幕左右边缘可点；底部圆点跳转；P 打印。
+  标有「▸ 点击出示」的虚线框：学生先答、教师后点，答案才出现（不预泄）。
+  背诵页按钮：全显 → 隐后句 → 留首字 → 全隐。
+  全部系统字体、离线、无外部依赖。
+-->
+<style>
+  :root{
+    --bg:#101C2B; --surface:#16263A; --ink:#F2EDE3; --muted:#A9B8C9;
+    --accent:#E4C88A; --soft:#1E2F45; --deco:#3C5A76; --line:#2A3F57;
+    --kai:"Songti SC","STSong","SimSun",serif;
+    --ui:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:var(--bg);overflow:hidden}
+  body{font-family:var(--ui);color:var(--ink)}
+  #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  #canvas{width:1920px;height:1080px;position:relative;transform-origin:center center;overflow:hidden;flex:none}
+  #canvas > section{position:absolute;inset:0;display:none;padding:72px 130px 64px;flex-direction:column}
+  #canvas > section.active{display:flex}
+
+  /* 背景装饰：月与水波 */
+  .moon{position:absolute;top:60px;right:80px;width:120px;height:120px;border-radius:50%;
+    background:var(--accent);opacity:.85;z-index:0}
+  .wave{position:absolute;left:96px;right:96px;height:3px;background:var(--deco);z-index:0}
+  .wave.w1{bottom:96px;opacity:.55}.wave.w2{bottom:70px;opacity:.42;left:150px}
+  .wave.w3{bottom:44px;opacity:.3;right:150px}.wave.w4{bottom:18px;opacity:.2}
+  /* 封面月缩至右上净区，不压标题正文 */
+  .cover .moon{width:170px;height:170px;top:120px;right:110px;opacity:.8}
+  .body h1,.body .yuan,.body .kicker{max-width:1500px;position:relative;z-index:2}
+
+  .hd{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;
+    padding-bottom:16px;border-bottom:1px solid var(--line);font-size:24px;color:var(--muted);letter-spacing:.05em;flex:none}
+  .hd .ph{color:var(--accent);font-weight:600}
+  .hd .t{font-size:22px;color:var(--muted)}
+  .body{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .kicker{font-size:26px;letter-spacing:.3em;color:var(--accent);margin-bottom:22px}
+  h1{font-size:76px;font-family:var(--kai);line-height:1.15;font-weight:600}
+  h2{font-size:52px;font-family:var(--kai);line-height:1.3;font-weight:600;margin-bottom:28px;color:var(--ink)}
+  h3{font-size:34px;color:var(--accent);margin:18px 0 10px}
+  p,li{font-size:34px;line-height:1.7}
+  .sub{font-size:27px;color:var(--muted);line-height:1.7}
+  .yuan{font-family:var(--kai);font-size:40px;line-height:1.6;color:var(--ink)}
+  .yuan.small{font-size:34px}
+  em{font-style:normal;color:var(--accent);font-weight:600}
+  b{font-weight:600;color:var(--accent)}
+  .gap{height:26px}
+  ul,ol{padding-left:1.2em}
+  li{margin:10px 0}
+
+  /* 点击出示 */
+  .rv{border:2px dashed var(--deco);border-radius:14px;background:var(--soft);
+    padding:22px 30px;margin:18px 0;cursor:pointer;transition:background .2s;min-height:60px;flex:none}
+  .rv .ask{color:var(--muted);font-size:28px}
+  .rv .ans{display:none;font-size:32px;line-height:1.6}
+  .rv.on{background:#20344c;border-color:var(--accent)}
+  .rv.on .ask{display:none}
+  .rv.on .ans{display:block}
+
+  /* 结论带 */
+  .conc{background:var(--soft);border-left:8px solid var(--accent);border-radius:8px;
+    padding:20px 28px;font-size:34px;line-height:1.6;margin-top:20px}
+  .conc .tag{color:var(--accent);font-weight:600;font-size:26px}
+
+  /* 两栏 */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 30px}
+  .col h3{margin-top:0}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .three .col{padding:22px}
+
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;font-size:29px;margin-top:12px}
+  th,td{border:1px solid var(--line);padding:12px 16px;text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--accent);font-weight:600}
+  td.k{color:var(--accent);font-weight:600}
+  .blank{color:var(--accent);border-bottom:2px solid var(--deco);padding:0 10px}
+
+  /* 五环 */
+  .rings{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0}
+  .ring{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:14px 26px;font-size:29px;cursor:pointer;color:var(--ink)}
+  .ring:hover{border-color:var(--accent)}
+  .ring .r-ans{display:none;color:var(--accent);font-family:var(--kai)}
+  .ring.show .r-ans{display:inline;margin-left:12px}
+
+  /* 背诵降支架：点击循环 全显 → 隐后句 → 留首字 → 全隐 → 收起 */
+  .ladder-page h2{font-size:42px;margin-bottom:16px}
+  .ladder-page .conc{font-size:28px;margin-top:14px;padding:14px 24px}
+  .rv.ladder .ans{font-size:24px}
+  .ladder-bar{display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+    margin-bottom:8px;font-size:24px;color:var(--accent)}
+  .ladder-bar .hint{position:static;font-size:23px;color:var(--muted);opacity:1}
+  .ladder-text{font-family:var(--kai);font-size:23px;line-height:1.6;
+    max-height:460px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--deco) transparent}
+  .ladder-text .para{margin:1px 0 6px}
+  .ladder-text .ln{margin-right:4px}
+  .ladder-text .c1{color:var(--accent)}
+  .ladder-text .mask{display:none;color:var(--deco);letter-spacing:1px}
+  .rv.lv2 .ln.even .c1,.rv.lv2 .ln.even .rest{display:none}
+  .rv.lv2 .ln.even .mask{display:inline}
+  .rv.lv3 .ln .rest{display:none}
+  .rv.lv3 .ln .mask{display:inline}
+  .rv.lv4 .ln .c1,.rv.lv4 .ln .rest{display:none}
+  .rv.lv4 .ln .mask{display:inline}
+
+  /* 页码／导航 */
+  #counter{position:fixed;bottom:18px;right:22px;background:rgba(0,0,0,.5);color:#fff;
+    padding:6px 14px;border-radius:999px;font-size:14px;z-index:50;opacity:.7}
+  #dots{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:50}
+  #dots button{width:12px;height:12px;border-radius:50%;border:1px solid var(--muted);
+    background:transparent;cursor:pointer;padding:0}
+  #dots button.on{background:var(--accent);border-color:var(--accent)}
+  .edge{position:fixed;top:0;bottom:0;width:56px;z-index:40;cursor:pointer}
+  .edge.l{left:0}.edge.r{right:0}
+  .hint{position:fixed;top:14px;left:20px;color:var(--muted);font-size:14px;opacity:.6;z-index:50}
+
+  @media print{
+    html,body{overflow:visible;background:#fff;height:auto}
+    #stage{display:block}#canvas{position:static;width:auto;height:auto;transform:none!important}
+    #canvas > section{position:relative;display:flex!important;page-break-after:always;height:100vh}
+    #dots,#counter,.edge,.hint{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="hint">← → 翻页 · 点击虚线框出示答案 · P 打印</div>
+<div class="edge l" onclick="go(-1)"></div>
+<div class="edge r" onclick="go(1)"></div>
+<div id="stage"><div id="canvas">
+
+<!-- 1 封面 -->
+<section class="active cover">
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">高一语文 · 统编必修上册</span><span class="t">主问题课 · 2 课时</span></div>
+  <div class="body">
+    <div class="kicker">赤 壁 赋</div>
+    <h1>客之悲，从何而来？<br>苏子凭什么解之？</h1>
+    <div class="gap"></div>
+    <p class="yuan">清风徐来，水波不兴。<br>白露横江，水光接天。</p>
+    <div class="conc"><span class="tag">两课时路线　</span>第一课时 · 循声入悲（"其然"与悲之三层）　→　第二课时 · 转念之钥（水月说理与客喜之辨）</div>
+  </div>
+</section>
+
+<!-- 2 前提验收 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第一课时 · 环节0</span><span class="t">3′ 前提验收</span></div>
+  <div class="body">
+    <h2>先过字词关：译对 4 句，第 4 句必对</h2>
+    <div class="rv"><div class="ask">▸ 点击出示：①清风徐来，水波不兴　②举酒属客，诵明月之诗，歌窈窕之章</div>
+      <div class="ans">徐：缓缓；兴：起。<br>属（zhǔ）：劝请、敬酒；诵、歌：诵读、吟唱。</div></div>
+    <div class="rv"><div class="ask">▸ 点击出示：③舞幽壑之潜蛟，泣孤舟之嫠妇</div>
+      <div class="ans"><em>舞／泣：使动</em>，使……起舞／使……哭泣；嫠妇：寡妇。</div></div>
+    <div class="rv"><div class="ask">▸ 点击出示：④哀吾生之须臾，羡长江之无穷　⑤知不可乎骤得，托遗响于悲风</div>
+      <div class="ans">须臾：片刻、短暂；哀／羡：为动，为……哀伤／羡慕。<br>骤得：轻易实现；遗响：余音；托：寄托。</div></div>
+  </div>
+</section>
+
+<!-- 3 主问题提出 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">第一课时 · 导入</span><span class="t">2′</span></div>
+  <div class="body">
+    <h2>全文从"乐"走到"喜"，中间为什么忽然"愀然"？</h2>
+    <p class="yuan">于是饮酒乐甚，扣舷而歌之……其声呜呜然，<em>如怨如慕，如泣如诉</em>。</p>
+    <div class="gap"></div>
+    <p class="sub">苏子愀然，正襟危坐而问客曰：<em>"何为其然也？"</em></p>
+    <div class="conc"><span class="tag">全课主问题　</span>客之悲，从何而来？苏子凭什么解之？——今天先解前半问。</div>
+  </div>
+</section>
+
+<!-- 4 语境规则① -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">第一课时 · 语境规则①</span><span class="t">语脉关联</span></div>
+  <div class="body">
+    <h2>今天用的第一条规则：语脉关联</h2>
+    <div class="conc"><span class="tag">给学生的判断问句　</span>这个词或这句话<b>承接了前文哪里</b>？后面哪一句把意思说得更明白？</div>
+    <div class="gap"></div>
+    <p class="sub">遇到说不具体的指代，<em>回前面找它承接的内容</em>——这就是今天的做法。</p>
+    <p class="sub">课末请用一句话说出：你今天回读了哪里、找到哪条线索。</p>
+  </div>
+</section>
+
+<!-- 5 首次判断 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div>
+  <div class="hd"><span class="ph">第一课时 · 环节1</span><span class="t">先判断，不提示</span></div>
+  <div class="body">
+    <h2>"何为其然也"的"其然"指什么？</h2>
+    <p class="sub">苏子问这句话时，<em>客开口说话了吗</em>？——没有，只有箫声。</p>
+    <div class="rv"><div class="ask">▸ 点击出示：先写你的第一判断，再看答案。多数人易答"为什么这样"——"这样"具体指什么？</div>
+      <div class="ans">"其然"＝<em>第 2 段箫声之悲</em>：如怨如慕、如泣如诉；舞幽壑之潜蛟，泣孤舟之嫠妇。</div></div>
+    <div class="conc"><span class="tag">答法判定　</span>能引第 2 段原句＝√；只说"客的心情"＝△，追问"苏子问话时客说了什么？课文写了什么声音？"</div>
+  </div>
+</section>
+
+<!-- 6 回指圈画 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第一课时 · 环节1</span><span class="t">4′ 圈画＋互证</span></div>
+  <div class="body">
+    <h2>往前找：把写箫声的句子逐字圈出来</h2>
+    <p class="yuan">其声呜呜然，<em>如怨如慕，如泣如诉</em>；余音袅袅，不绝如缕。<br><em>舞幽壑之潜蛟，泣孤舟之嫠妇</em>。</p>
+    <div class="gap"></div>
+    <div class="cols">
+      <div class="col"><h3>摹声（直接写声音）</h3><p class="sub">如怨如慕，如泣如诉<br>余音袅袅，不绝如缕</p></div>
+      <div class="col"><h3>效果（侧面写感染力）</h3><p class="sub">舞幽壑之潜蛟<br>泣孤舟之嫠妇</p></div>
+    </div>
+    <div class="conc"><span class="tag">通用口令　</span>"哪一句让你这么说？"——同伴核对圈画范围，判定"其然"所指。</div>
+  </div>
+</section>
+
+<!-- 7 客语原文 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div>
+  <div class="hd"><span class="ph">第一课时 · 环节2</span><span class="t">第 3 段 · 客语</span></div>
+  <div class="body">
+    <h2>客之悲：三层意思，怎么从曹操推到自己？</h2>
+    <p class="yuan small">'月明星稀，乌鹊南飞'，此非曹孟德之诗乎？……方其破荆州，下江陵，顺流而东也，<em>舳舻千里，旌旗蔽空</em>，酾酒临江，横槊赋诗，<em>固一世之雄也，而今安在哉</em>？</p>
+    <div class="gap"></div>
+    <p class="yuan small"><em>况吾与子</em>渔樵于江渚之上，侣鱼虾而友麋鹿……寄蜉蝣于天地，渺沧海之一粟。<em>哀吾生之须臾，羡长江之无穷</em>。挟飞仙以遨游，抱明月而长终。知不可乎骤得，<em>托遗响于悲风</em>。</p>
+  </div>
+</section>
+
+<!-- 8 悲之三层 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第一课时 · 环节2</span><span class="t">6′ 独立分层</span></div>
+  <div class="body">
+    <h2>用"/"切开客语，每层配一个关键词</h2>
+    <div class="three">
+      <div class="rv"><div class="ask">▸ 点击出示：第 1 层</div><div class="ans"><h3>英雄不再</h3><p class="sub">"固一世之雄也，<em>而今安在哉</em>"</p></div></div>
+      <div class="rv"><div class="ask">▸ 点击出示：第 2 层</div><div class="ans"><h3>个体渺小</h3><p class="sub">"寄蜉蝣于天地，<em>渺沧海之一粟</em>"</p></div></div>
+      <div class="rv"><div class="ask">▸ 点击出示：第 3 层</div><div class="ans"><h3>生命短暂</h3><p class="sub">"哀吾生之须臾，<em>羡长江之无穷</em>"</p></div></div>
+    </div>
+    <div class="conc"><span class="tag">高频错　</span>把曹操典读成单纯怀古。追问："写'破荆州，下江陵'这一长串功业，是为了显摆还是为了落差？"</div>
+  </div>
+</section>
+
+<!-- 9 况字与闭环 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">第一课时 · 环节2</span><span class="t">教师提升</span></div>
+  <div class="body">
+    <h2>"况"字如何把悲推到自己身上？</h2>
+    <p class="yuan">曹操【功业盛】　<div class="blank">↓ "况吾与子"</div>　吾与子【江渚之上】</p>
+    <div class="gap"></div>
+    <div class="rv"><div class="ask">▸ 点击出示：愿望 → 破灭 → 落点</div>
+      <div class="ans">"挟飞仙以遨游，抱明月而长终"是<em>愿望</em>；"知不可乎骤得"是<em>破灭</em>；末句落在<em>"托遗响于悲风"</em>——悲的落点又回到第 2 段箫声，首尾闭环。</div></div>
+    <p class="sub">请按"从……到……最后落到……"三句，口头复述悲的推进。</p>
+  </div>
+</section>
+
+<!-- 10 第一答案登记 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div>
+  <div class="hd"><span class="ph">第一课时 · 环节3</span><span class="t">核心问题登记卡</span></div>
+  <div class="body">
+    <h2>客之悲，从何而来？（写下你的第一答案）</h2>
+    <p class="sub">要求：答案里至少出现一处原句短语（"须臾／无穷"或"而今安在哉"）。</p>
+    <div class="rv"><div class="ask">▸ 点击出示：参考答法</div>
+      <div class="ans">英雄不再（"而今安在哉"）→ 个体渺小（"蜉蝣""一粟"）→ 生命短暂（"须臾／无穷"）；靠"况吾与子"由曹操推到自己，最后落到"托遗响于悲风"。</div></div>
+    <div class="conc"><span class="tag">预告　</span>下节课看苏子怎么解——他并没有否认悲，而是换了一副"眼镜"看水月。</div>
+  </div>
+</section>
+
+<!-- 11 第二课时回看 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">第二课时 · 环节4</span><span class="t">4′ 回看＋抽背</span></div>
+  <div class="body">
+    <h2>回看：客的悲落到哪一句？</h2>
+    <p class="yuan" style="text-align:center">夜游而乐 → 箫声转悲 → 问悲之由 → <em>借水月解悲</em> → 客喜至天明</p>
+    <div class="gap"></div>
+    <p class="sub">指板书复述悲之三层；合书抽背：教师说环名，学生接该环首句。</p>
+    <div class="conc"><span class="tag">今日主问　</span>苏子凭什么解之？——先看他怎样借水月换角度。</div>
+  </div>
+</section>
+
+<!-- 12 第4段原文 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div>
+  <div class="hd"><span class="ph">第二课时 · 环节5</span><span class="t">第 4 段 · 苏子语</span></div>
+  <div class="body">
+    <h2>苏子没有说"别悲伤"，他先让你看水和月</h2>
+    <p class="yuan small">苏子曰："客亦知夫水与月乎？<em>逝者如斯，而未尝往也；盈虚者如彼，而卒莫消长也</em>。盖将<em>自其变者而观之</em>，则天地曾不能以一瞬；<em>自其不变者而观之</em>，则物与我皆无尽也，<em>而又何羡乎</em>！</p>
+    <div class="gap"></div>
+    <p class="yuan small">且夫天地之间，物各有主，<em>苟非吾之所有，虽一毫而莫取</em>。惟江上之清风，与山间之明月，耳得之而为声，目遇之而成色，<em>取之无禁，用之不竭</em>。是造物者之无尽藏也，而吾与子之所共适。</p>
+  </div>
+</section>
+
+<!-- 13 水月观察 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第二课时 · 环节5</span><span class="t">圈关键词</span></div>
+  <div class="body">
+    <h2>水月在"变"吗？——两组关键词</h2>
+    <div class="cols">
+      <div class="col"><h3>水</h3><p class="yuan">逝者如斯<br><em>而未尝往也</em></p><p class="sub">看上去流走，江水并未消失</p></div>
+      <div class="col"><h3>月</h3><p class="yuan">盈虚者如彼<br><em>而卒莫消长也</em></p><p class="sub">有圆缺，月亮本身未增减</p></div>
+    </div>
+    <div class="conc"><span class="tag">两句并置　</span>变中有不变——这是"自其变者／不变者而观之"的观察依据。</div>
+    <p class="sub">判定：能说清"逝者如斯"是看上去、"未尝往"是并未真消失即可，不必引出"辩证法"术语。</p>
+  </div>
+</section>
+
+<!-- 14 推理链 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">第二课时 · 环节5</span><span class="t">7′ 推理链支架</span></div>
+  <div class="body">
+    <h2>把推理连成五环箭头链</h2>
+    <table>
+      <tr><th>观察对象</th><th>看上去（变）</th><th>其实（不变）</th></tr>
+      <tr><td class="k">水</td><td>逝者如斯</td><td>未尝往也</td></tr>
+      <tr><td class="k">月</td><td>盈虚者如彼</td><td>卒莫消长也</td></tr>
+    </table>
+    <div class="rv"><div class="ask">▸ 点击出示：两种视角各推出什么</div>
+      <div class="ans">自其变者观之 → <em>天地曾不能以一瞬</em><br>自其不变者观之 → <em>物与我皆无尽也</em> → 而又何羡乎</div></div>
+    <p class="sub">水月观察 → 变／不变两视角 → 天地一瞬／物我无尽 → 何羡（学生上台画箭头，旁标短语）。</p>
+  </div>
+</section>
+
+<!-- 15 何羡回指 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div>
+  <div class="hd"><span class="ph">第二课时 · 语境规则①</span><span class="t">语脉关联</span></div>
+  <div class="body">
+    <h2>"而又何羡乎"的"羡"，回指谁？</h2>
+    <div class="rv"><div class="ask">▸ 点击出示：回指句</div>
+      <div class="ans">回指第 3 段客语："<em>哀吾生之须臾，羡长江之无穷</em>"。</div></div>
+    <div class="conc"><span class="tag">苏子的办法　</span>把客的武器接过来：同一条长江，客看成"无穷"而羡，苏子指出"未尝往"本就与物无尽同在——还羡什么？</div>
+    <p class="sub">这叫<em>把对方的论据翻过来用</em>。追问："第 3 段客人亲口说的'羡'字在哪一句？抄下来。"</p>
+  </div>
+</section>
+
+<!-- 16 划界与给路 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第二课时 · 环节5</span><span class="t">"且夫"转折</span></div>
+  <div class="body">
+    <h2>先划一条界，再给一条路</h2>
+    <div class="cols">
+      <div class="col"><h3>划界（什么不能取）</h3><p class="yuan">苟非吾之所有，<br><em>虽一毫而莫取</em></p><p class="sub">断掉"挟飞仙、抱明月"的念头</p></div>
+      <div class="col"><h3>给路（什么可共享）</h3><p class="yuan">惟江上之清风，与山间之明月……<em>取之无禁，用之不竭</em></p><p class="sub">从"求不到"到"本来就给你"</p></div>
+    </div>
+    <div class="conc"><span class="tag">理解检查　</span>用"客人羡的是……，苏子给的是……"说一句话。</div>
+  </div>
+</section>
+
+<!-- 17 破豁达标签 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">第二课时 · 语境规则②</span><span class="t">说理思路</span></div>
+  <div class="body">
+    <h2>别贴"豁达"标签——把它拆成两个动作</h2>
+    <div class="conc"><span class="tag">给学生的判断问句　</span>说话者回应什么问题？举了什么来说明？中间经过哪几步，才得出判断？</div>
+    <div class="rv"><div class="ask">▸ 点击出示：拆解示范</div>
+      <div class="ans">先<em>换观察角度</em>（变／不变），再<em>划可取之界</em>（物各有主→共适）。<br>追问贴标签者："哪一句是'豁达'？拆成两个动作——他先做了什么，再做了什么？"按"先……再……"重说。</div></div>
+    <p class="sub">说理四步：客何以悲 → 借水月换视角 → 物我无尽 → 何羡 → 共适。</p>
+  </div>
+</section>
+
+<!-- 18 客喜之辨 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div>
+  <div class="hd"><span class="ph">第二课时 · 环节6</span><span class="t">L5 独立迁移</span></div>
+  <div class="body">
+    <h2>"客喜而笑"：真释然，还是给主人一个面子？</h2>
+    <p class="yuan small" style="text-align:center">客喜而笑，洗盏更酌。肴核既尽，杯盘狼籍。相与枕藉乎舟中，不知东方之既白。</p>
+    <div class="cols">
+      <div class="col"><h3>真释然（有据）</h3><p class="sub">"洗盏更酌""杯盘狼籍""枕藉乎舟中，不知东方之既白"——睡到天亮，可见放下。</p></div>
+      <div class="col"><h3>存疑（有据）</h3><p class="sub">"喜"紧跟苏子话后，转折太快；客无一句答话；"枕藉"或只是醉眠。</p></div>
+    </div>
+    <div class="conc"><span class="tag">不判死　</span>文本只写表情、没写心。两派能举证即合格；答"课文没写，无法判断"＝√（证据意识）。</div>
+  </div>
+</section>
+
+<!-- 19 三星互评 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">第二课时 · 环节6</span><span class="t">100 字短答＋互评</span></div>
+  <div class="body">
+    <h2>写下来：立场＋一处原句＋一句解释</h2>
+    <div class="three">
+      <div class="col"><h3>★ 立场明确</h3><p class="sub">真释然／应景／无法判断</p></div>
+      <div class="col"><h3>★ 引句准确</h3><p class="sub">逐字抄，标自然段</p></div>
+      <div class="col"><h3>★ 解释匹配</h3><p class="sub">解释与所引句子对得上</p></div>
+    </div>
+    <div class="conc"><span class="tag">规则　</span>每颗星必须引对方原句作证，无引不贴星。三星齐＝迁移达标。</div>
+    <p class="sub">通用口令依旧：说结论，先报句。</p>
+  </div>
+</section>
+
+<!-- 20 第二答案 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div>
+  <div class="hd"><span class="ph">第二课时 · 环节7</span><span class="t">核心问题登记卡</span></div>
+  <div class="body">
+    <h2>两栏对照：你的答案进化在哪？</h2>
+    <div class="cols">
+      <div class="col"><h3>课始：悲从何来</h3><p class="sub">英雄不再＋个体渺小＋生命短暂</p></div>
+      <div class="col"><h3>课末：凭何解之</h3><p class="sub">换视角（变／不变）＋划界共适</p></div>
+    </div>
+    <div class="rv"><div class="ask">▸ 点击出示：不要用"豁达"作答</div>
+      <div class="ans">苏子把客的"羡长江之无穷"翻过来：从变的一面看天地一瞬，从不变的一面看物我无尽；再划界"非吾所有一毫莫取"，给出"清风明月取之无禁"——靠的是<em>换角度＋给可取的</em>。</div></div>
+  </div>
+</section>
+
+<!-- 21 五环串背 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">背诵 · 五环线索</span><span class="t">全班齐串</span></div>
+  <div class="body">
+    <h2>照五环串背全文（点击环名看首句）</h2>
+    <div class="rings">
+      <div class="ring" onclick="this.classList.toggle('show')">夜游而乐<span class="r-ans">壬戌之秋，七月既望</span></div>
+      <div class="ring" onclick="this.classList.toggle('show')">箫声转悲<span class="r-ans">于是饮酒乐甚</span></div>
+      <div class="ring" onclick="this.classList.toggle('show')">问悲之由<span class="r-ans">苏子愀然，正襟危坐</span></div>
+      <div class="ring" onclick="this.classList.toggle('show')">借水月解悲<span class="r-ans">客亦知夫水与月乎</span></div>
+      <div class="ring" onclick="this.classList.toggle('show')">客喜至天明<span class="r-ans">客喜而笑，洗盏更酌</span></div>
+    </div>
+    <p class="sub">▸ 全文四档降支架见下一页（→ 翻页后点击虚线框循环切换）。</p>
+    <div class="rv"><div class="ask">▸ 点击出示：串背怎么判（关键转折）</div>
+      <div class="ans">串背只查<em>次序与关键转折</em>，字准交给默写题。关键转折：乐→悲在"如怨如慕"；悲→解在"逝者如斯"；解→喜在"客喜而笑"。</div></div>
+    <div class="conc"><span class="tag">达标　</span>五环名称说全、每环接出首句、次序不乱。</div>
+  </div>
+</section>
+
+<!-- 22 背诵降支架（全文四档） -->
+<section class="ladder-page">
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w3"></div>
+  <div class="hd"><span class="ph">背诵 · 降支架</span><span class="t">全显 → 隐后句 → 留首字 → 全隐</span></div>
+  <div class="body">
+    <h2>点击框内循环四档，每降一档合书背一遍</h2>
+    <div class="rv ladder"><div class="ask">▸ 点击开始：全显 → 隐后句 → 留首字 → 全隐 → 收起</div>
+      <div class="ans">
+        <div class="ladder-bar"><span id="ladderLabel"></span><span class="hint" id="ladderHint"></span></div>
+        <div class="ladder-text" id="ladderText"></div>
+      </div></div>
+    <div class="conc"><span class="tag">用法　</span>全显熟读 → 隐后句看上句接下句 → 留首字接全句 → 全隐只报环名；框内可滚动看全文，卡住就升一档。</div>
+  </div>
+</section>
+
+<!-- 23 默写 -->
+<section>
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div>
+  <div class="hd"><span class="ph">背诵 · 默写自测</span><span class="t">课后 4 题</span></div>
+  <div class="body">
+    <h2>默写 4 题（逐题点击核对）</h2>
+    <div class="rv"><div class="ask">▸ ① 寄蜉蝣于天地，________。</div><div class="ans">渺沧海之一粟。<em>易错：渺／沧／粟</em></div></div>
+    <div class="rv"><div class="ask">▸ ② 两个"如"字领起的比喻摹箫声，再以两个叠词续余韵（"缕"勿误写）</div><div class="ans">如怨如慕，如泣如诉；余音袅袅，不绝如缕。<em>易错：慕／袅／缕</em></div></div>
+    <div class="rv"><div class="ask">▸ ③ 耳得之而为声，目遇之而成色。________，________。</div><div class="ans">取之无禁，用之不竭。<em>易错：禁／竭</em></div></div>
+    <div class="rv"><div class="ask">▸ ④ 两个以"自其……者而观之"起头的对举句（"曾"勿漏）</div><div class="ans">自其变者而观之，则天地曾不能以一瞬；自其不变者而观之，则物与我皆无尽也。<em>易错：曾／瞬</em></div></div>
+    <p class="sub">判定：错 1 字该句不得分；整卷错 2 字以内订正后过关。纯主旨句"是造物者之无尽藏也"改口头追问，不笔头默写。</p>
+  </div>
+</section>
+
+<!-- 24 结课 -->
+<section class="cover">
+  <div class="moon"></div><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div><div class="wave w4"></div>
+  <div class="hd"><span class="ph">收束</span><span class="t">全课最后一笔归学生</span></div>
+  <div class="body">
+    <div class="kicker">回 到 主 问 题</div>
+    <h1>客之悲，从何而来？<br>苏子凭什么解之？</h1>
+    <div class="gap"></div>
+    <div class="conc"><span class="tag">最后一笔　</span>请一位同学上台，把公认答案写进板书顶端的空线——若仍有分歧，写两种答案并注明"文本无定论"。</div>
+    <p class="yuan" style="text-align:center">相与枕藉乎舟中，不知东方之既白。</p>
+  </div>
+</section>
+
+</div></div>
+<div id="counter"></div>
+<div id="dots"></div>
+
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('#canvas > section'));
+  var idx = 0, total = sections.length;
+  var dots = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var canvas = document.getElementById('canvas');
+
+  sections.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.title = '第 ' + (i+1) + ' 页';
+    b.addEventListener('click', function(){ show(i); });
+    dots.appendChild(b);
+  });
+
+  function show(i){
+    idx = Math.max(0, Math.min(total-1, i));
+    sections.forEach(function(s, j){ s.classList.toggle('active', j === idx); });
+    Array.prototype.slice.call(dots.children).forEach(function(d, j){ d.classList.toggle('on', j === idx); });
+    counter.textContent = (idx+1) + ' / ' + total;
+    try { location.hash = 'p' + (idx+1); } catch(e){}
+  }
+  window.go = function(d){ show(idx + d); };
+
+  function fit(){
+    var pad = 0;
+    var sw = (window.innerWidth - pad) / 1920;
+    var sh = (window.innerHeight - pad) / 1080;
+    var s = Math.min(sw, sh);
+    canvas.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(total-1); }
+    else if (e.key.toLowerCase() === 'p') { window.print(); }
+  });
+
+  /* 背诵降支架：原文按句拆分，四档逐级遮蔽（内容取孙老师提供的课文原文） */
+  var ladderSrc = [
+    '壬戌之秋，七月既望，苏子与客泛舟游于赤壁之下。清风徐来，水波不兴。举酒属客，诵明月之诗，歌窈窕之章。少焉，月出于东山之上，徘徊于斗牛之间。白露横江，水光接天。纵一苇之所如，凌万顷之茫然。浩浩乎如冯虚御风，而不知其所止；飘飘乎如遗世独立，羽化而登仙。',
+    '于是饮酒乐甚，扣舷而歌之。歌曰："桂棹兮兰桨，击空明兮溯流光。渺渺兮予怀，望美人兮天一方。"客有吹洞箫者，倚歌而和之。其声呜呜然，如怨如慕，如泣如诉；余音袅袅，不绝如缕。舞幽壑之潜蛟，泣孤舟之嫠妇。',
+    '苏子愀然，正襟危坐而问客曰："何为其然也？"客曰："‘月明星稀，乌鹊南飞’，此非曹孟德之诗乎？西望夏口，东望武昌，山川相缪，郁乎苍苍，此非孟德之困于周郎者乎？方其破荆州，下江陵，顺流而东也，舳舻千里，旌旗蔽空，酾酒临江，横槊赋诗，固一世之雄也，而今安在哉？况吾与子渔樵于江渚之上，侣鱼虾而友麋鹿，驾一叶之扁舟，举匏樽以相属。寄蜉蝣于天地，渺沧海之一粟。哀吾生之须臾，羡长江之无穷。挟飞仙以遨游，抱明月而长终。知不可乎骤得，托遗响于悲风。"',
+    '苏子曰："客亦知夫水与月乎？逝者如斯，而未尝往也；盈虚者如彼，而卒莫消长也。盖将自其变者而观之，则天地曾不能以一瞬；自其不变者而观之，则物与我皆无尽也，而又何羡乎！且夫天地之间，物各有主，苟非吾之所有，虽一毫而莫取。惟江上之清风，与山间之明月，耳得之而为声，目遇之而成色，取之无禁，用之不竭。是造物者之无尽藏也，而吾与子之所共适。"',
+    '客喜而笑，洗盏更酌。肴核既尽，杯盘狼籍。相与枕藉乎舟中，不知东方之既白。'
+  ];
+  function buildLadder(){
+    var box = document.getElementById('ladderText');
+    if (!box || box.getAttribute('data-built') === '1') return;
+    ladderSrc.forEach(function(para){
+      var pd = document.createElement('div'); pd.className = 'para';
+      var sents = para.match(/[^。？！；]+[。？！；]?/g) || [para];
+      sents.forEach(function(s, si){
+        if (!s) return;
+        var ln = document.createElement('span');
+        ln.className = 'ln' + (si % 2 === 1 ? ' even' : '');
+        var c1 = document.createElement('span'); c1.className = 'c1'; c1.textContent = s.charAt(0);
+        var rest = document.createElement('span'); rest.className = 'rest'; rest.textContent = s.slice(1);
+        var mask = document.createElement('span'); mask.className = 'mask';
+        mask.textContent = '＿'.repeat(Math.min(9, Math.max(3, s.length - 1)));
+        ln.appendChild(c1); ln.appendChild(rest); ln.appendChild(mask);
+        pd.appendChild(ln);
+      });
+      box.appendChild(pd);
+    });
+    box.setAttribute('data-built', '1');
+  }
+  var ladderStep = 0;
+  function ladderClick(rv){
+    ladderStep = (ladderStep + 1) % 5;
+    rv.classList.toggle('on', ladderStep > 0);
+    rv.classList.remove('lv1','lv2','lv3','lv4');
+    if (ladderStep > 0) rv.classList.add('lv' + ladderStep);
+    var names = ['', '全显', '隐后句', '留首字', '全隐'];
+    var tips = ['点击循环：全显 → 隐后句 → 留首字 → 全隐 → 收起',
+      '全文可见，先熟读一遍', '看上句，接下句', '只给每句首字，接完整句', '只剩环名，合书齐串'];
+    var label = document.getElementById('ladderLabel');
+    var hint = document.getElementById('ladderHint');
+    if (label) label.textContent = ladderStep ? ('档 ' + ladderStep + '/4 · ' + names[ladderStep]) : '';
+    if (hint) hint.textContent = tips[ladderStep];
+  }
+  buildLadder();
+
+  /* 点击出示：点击 .rv 区域切换，按钮/环名不误触 */
+  document.addEventListener('click', function(e){
+    var ladder = e.target.closest('.rv.ladder');
+    if (ladder) { ladderClick(ladder); return; }
+    var rv = e.target.closest('.rv');
+    if (rv) { rv.classList.toggle('on'); }
+  });
+
+  var m = /^#p(\d+)$/.exec(location.hash);
+  show(m ? Math.max(0, parseInt(m[1],10)-1) : 0);
+})();
+</script>
+<!-- 课堂白板全站唤起器（发布到 gaoyi/textbook/unit-07/chibi-fu/ 后生效；本地双击预览时此脚本 404 不影响课件主体） -->
+<script src="../../../../assets/js/whiteboard-launcher.js"></script>
+</body>
+</html>
