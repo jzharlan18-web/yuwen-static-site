@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>留言管理 - WorkBuddy 使用说明</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <link rel="stylesheet" href="../feedback.css">
+  <style>
+    .admin-item { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 16px; margin-bottom: 14px; }
+    .admin-item .meta { color: var(--muted); font-size: 0.88rem; margin: 4px 0 8px; }
+    .admin-item .msg { white-space: pre-wrap; margin: 0 0 10px; }
+    .admin-item img.admin-shot { max-width: 260px; max-height: 180px; display: block; margin: 6px 0; border: 1px solid var(--line); border-radius: 6px; }
+    .admin-item textarea { width: 100%; min-height: 72px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; resize: vertical; }
+    .admin-item .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .admin-item .button { min-height: 40px; padding: 6px 14px; }
+    .star-btn.on { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .pub-preview { background: var(--soft); border-left: 3px solid var(--gold); padding: 8px 12px; margin-top: 8px; border-radius: 0 8px 8px 0; }
+    .pub-preview h4 { margin: 0 0 4px; font-size: 0.92rem; color: var(--warm); }
+    .pub-preview p { margin: 0; white-space: pre-wrap; }
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .admin-toolbar select, .admin-toolbar button { min-height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font: inherit; padding: 4px 10px; }
+    .admin-login { max-width: 420px; }
+    .admin-login .status { color: var(--warm); margin-top: 8px; min-height: 1.4em; }
+    .state-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .state-starred { background: rgba(215,164,65,0.18); color: #8a6414; }
+    .state-pending { background: rgba(47,111,115,0.14); color: var(--teal); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../../../index.html">
+        <img src="../../../assets/images/site-mark.svg" alt="语文教学资源库">
+        <span>语文教学资源库</span>
+      </a>
+      <div class="nav-links">
+        <a href="../../../index.html">首页</a>
+        <a href="../index.html">使用说明</a>
+        <a href="index.html">留言管理</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="page-title">
+      <p class="crumb"><a href="../index.html">WorkBuddy 使用说明</a> / 留言管理</p>
+      <h1>留言管理</h1>
+      <p class="lead">仅站长使用。未精选的留言只有这里能看到；点星后先核对公开预览，确认后才会展示在对应说明页。</p>
+    </section>
+
+    <section class="section" id="login-view" hidden>
+      <div class="list-panel admin-login">
+        <h2>站长登录</h2>
+        <p>使用 WorkBuddy 账号登录后管理留言。</p>
+        <button class="button primary" id="login-btn" type="button">使用 WorkBuddy 登录</button>
+        <p class="status" id="login-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section" id="admin-view" hidden>
+      <div class="admin-toolbar">
+        <label for="filter">筛选：</label>
+        <select id="filter">
+          <option value="all">全部</option>
+          <option value="pending">未精选</option>
+          <option value="starred">已精选</option>
+        </select>
+        <button type="button" id="reload">刷新</button>
+        <button type="button" id="logout">退出登录</button>
+      </div>
+      <div id="list"></div>
+    </section>
+  </main>
+  <footer class="footer">
+    <p><a href="../index.html">返回 WorkBuddy 使用说明</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script src="../config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

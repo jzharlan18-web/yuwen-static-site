@@ -1,8 +1,7 @@
 /* 留言反馈区（说明页共用）
- * 首版：免注册留言，界面文案「留言已收到，默认不公开」。
- * 提交目标由页面 data-endpoint 指定；未配置时进入演示态，
- * 提交被拦截并提示「反馈服务未接入」，不会显示虚假成功。
- * 建议限制：JPG/PNG/WebP，每条最多 3 张，单张 ≤5MB（最终由服务端校验）。
+ * 免注册留言：anon 仅插入 guide_messages；图片转 base64 存 JSONB（≤3 张、单张 ≤5MB，服务端校验）。
+ * 未精选的留言不回读——提交成功只提示「已收到，默认不公开」。
+ * 云端配置：publicConfig 由 config.js 提供（window.WB_GUIDES_PUBLIC_CONFIG）。
  */
 (function () {
   'use strict';
@@ -14,7 +13,6 @@
   var root = document.querySelector('[data-guide-feedback]');
   if (!root) return;
 
-  var endpoint = root.getAttribute('data-endpoint');
   var lesson = root.getAttribute('data-lesson') || document.title;
   var form = root.querySelector('form');
   var text = root.querySelector('textarea[name="message"]');
@@ -24,9 +22,28 @@
   var submit = root.querySelector('button[type="submit"]');
   var images = [];
 
+  var config = window.WB_GUIDES_PUBLIC_CONFIG;
+  var cloud = null;
+  if (config && window.WorkBuddyCloud) {
+    cloud = window.WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: config.endpoint,
+      oauthRelayBaseUrl: config.oauthRelayBaseUrl,
+      publishableKey: config.publishableKey,
+    });
+  }
+
   function setStatus(msg, kind) {
     status.textContent = msg || '';
     status.className = 'wb-feedback-status' + (kind ? ' is-' + kind : '');
+  }
+
+  function fileToDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(reader.result); };
+      reader.onerror = function () { reject(new Error('read-failed')); };
+      reader.readAsDataURL(file);
+    });
   }
 
   function renderList() {
@@ -74,7 +91,7 @@
       text.focus();
       return;
     }
-    if (!endpoint) {
+    if (!cloud) {
       setStatus('反馈服务尚未接入，暂时无法提交；请稍后再试。', 'error');
       return;
     }
@@ -82,20 +99,31 @@
     submit.disabled = true;
     setStatus('正在提交…', 'info');
 
-    var data = new FormData();
-    data.append('lesson', lesson);
-    data.append('message', message);
-    images.forEach(function (file) { data.append('images', file); });
+    var imagePayload = [];
+    var chain = Promise.resolve();
+    images.forEach(function (file) {
+      chain = chain.then(function () { return fileToDataUrl(file); })
+        .then(function (dataUrl) { imagePayload.push(dataUrl); });
+    });
 
-    fetch(endpoint, { method: 'POST', body: data })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+    chain
+      .then(function () {
+        return cloud.database.from('guide_messages').insert({
+          lesson: lesson,
+          message: message,
+          images: imagePayload,
+        });
+      })
+      .then(function (_ref) {
+        var error = _ref.error;
+        if (error) throw error;
         text.value = '';
         images = [];
         renderList();
         setStatus('留言已收到，默认不公开；感谢反馈。', 'ok');
       })
-      .catch(function () {
+      .catch(function (err) {
+        console.error('feedback submit failed:', err && err.message ? err.message : err);
         setStatus('提交失败，请检查网络后重试；已填内容保留。', 'error');
       })
       .finally(function () { submit.disabled = false; });
