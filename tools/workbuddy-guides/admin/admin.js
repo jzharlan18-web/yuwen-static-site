@@ -12,7 +12,9 @@
     var shareCode = config && config.shareCode;
     var isLocal = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(location.origin);
     if (officialOrigin && shareCode && !isLocal && location.origin !== officialOrigin) {
-      location.replace(officialOrigin + location.pathname + '?sharecode=' + encodeURIComponent(shareCode));
+      /* GitHub Pages 部署在 /yuwen-static-site/ 子路径下，镜像站为根路径，需剥去该前缀 */
+      var inSitePath = location.pathname.replace(/^\/yuwen-static-site(?=\/)/, '');
+      location.replace(officialOrigin + inSitePath + '?sharecode=' + encodeURIComponent(shareCode));
     }
   })();
 

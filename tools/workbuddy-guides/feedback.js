@@ -38,13 +38,15 @@
   var shareCode = config && config.shareCode;
   var isLocal = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(location.origin);
   if (officialOrigin && shareCode && !isLocal && location.origin !== officialOrigin) {
+    /* GitHub Pages 部署在 /yuwen-static-site/ 子路径下，镜像站为根路径，需剥去该前缀 */
+    var inSitePath = location.pathname.replace(/^\/yuwen-static-site(?=\/)/, '');
     form.innerHTML = '';
     var tip = document.createElement('p');
     tip.className = 'wb-feedback-jump-tip';
     tip.textContent = '留言在官方留言页提交（免注册）。点击下方按钮前往，留言后可直接关闭页面。';
     var jump = document.createElement('a');
     jump.className = 'wb-feedback-jump-btn';
-    jump.href = officialOrigin + location.pathname + '?sharecode=' + encodeURIComponent(shareCode);
+    jump.href = officialOrigin + inSitePath + '?sharecode=' + encodeURIComponent(shareCode);
     jump.textContent = '前往留言页 →';
     form.appendChild(tip);
     form.appendChild(jump);
