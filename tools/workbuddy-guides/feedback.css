@@ -1,0 +1,21 @@
+/* 留言反馈区样式（说明页共用，随 feedback.js 使用） */
+.wb-feedback { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 16px; }
+.wb-feedback h2 { margin-bottom: 8px; }
+.wb-feedback .wb-feedback-hint { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+.wb-feedback label { display: block; font-weight: 700; margin: 10px 0 4px; }
+.wb-feedback textarea { width: 100%; min-height: 108px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; color: inherit; resize: vertical; }
+.wb-feedback input[type="file"] { margin-top: 4px; font: inherit; }
+.wb-feedback-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 0; list-style: none; }
+.wb-feedback-files:empty { display: none; }
+.wb-feedback-file { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 0.88rem; color: var(--muted); }
+.wb-feedback-file button { border: 0; background: none; color: var(--warm); font: inherit; font-weight: 700; cursor: pointer; padding: 0; }
+.wb-feedback-privacy { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+.wb-feedback .button { margin-top: 12px; }
+.wb-feedback-status { display: block; margin-top: 10px; min-height: 1.4em; font-size: 0.95rem; }
+.wb-feedback-status.is-ok { color: #2f6f73; }
+.wb-feedback-status.is-error { color: #8f3f2a; }
+.wb-feedback-status.is-info { color: var(--muted); }
+.wb-faq { margin-top: 14px; }
+.wb-faq h3 { margin: 14px 0 4px; }
+.wb-faq p { margin: 0; color: var(--muted); }
+.wb-faq-empty { color: var(--muted); }
