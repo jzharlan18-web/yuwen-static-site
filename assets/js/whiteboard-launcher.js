@@ -44,10 +44,17 @@
     return location.pathname.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '') || 'lesson';
   }
   function buildUrl() {
+    var sc = '';
+    try {
+      var code = localStorage.getItem('wbShareCode');
+      if (code && location.origin === 'https://yuwen-feedback-97434.app.workbuddy.host') {
+        sc = '&sharecode=' + encodeURIComponent(code);
+      }
+    } catch (e) { }
     return WB_URL +
       '?lessonTitle=' + encodeURIComponent(lessonTitle()) +
       '&session=' + encodeURIComponent(sessionId()) +
-      '&new=1';
+      '&new=1' + sc;
   }
 
   /* ---------- 样式 ---------- */
