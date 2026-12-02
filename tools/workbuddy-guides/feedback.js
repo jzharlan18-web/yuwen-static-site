@@ -32,6 +32,25 @@
     });
   }
 
+  /* 非官方域名（GitHub/Netlify 镜像）：云端按域名白名单拦截提交，
+   * 此处直接把留言区替换为「前往官方留言页」引导，不做注定失败的请求。 */
+  var officialOrigin = config && config.officialOrigin;
+  var shareCode = config && config.shareCode;
+  var isLocal = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(location.origin);
+  if (officialOrigin && shareCode && !isLocal && location.origin !== officialOrigin) {
+    form.innerHTML = '';
+    var tip = document.createElement('p');
+    tip.className = 'wb-feedback-jump-tip';
+    tip.textContent = '留言在官方留言页提交（免注册）。点击下方按钮前往，留言后可直接关闭页面。';
+    var jump = document.createElement('a');
+    jump.className = 'wb-feedback-jump-btn';
+    jump.href = officialOrigin + location.pathname + '?sharecode=' + encodeURIComponent(shareCode);
+    jump.textContent = '前往留言页 →';
+    form.appendChild(tip);
+    form.appendChild(jump);
+    return;
+  }
+
   function setStatus(msg, kind) {
     status.textContent = msg || '';
     status.className = 'wb-feedback-status' + (kind ? ' is-' + kind : '');

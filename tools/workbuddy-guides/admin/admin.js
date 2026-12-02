@@ -5,6 +5,17 @@
   'use strict';
 
   var config = window.WB_GUIDES_PUBLIC_CONFIG;
+
+  /* 非官方域名（GitHub/Netlify 镜像）：登录回跳只认官方域名，直接转到官方管理页。 */
+  (function () {
+    var officialOrigin = config && config.officialOrigin;
+    var shareCode = config && config.shareCode;
+    var isLocal = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(location.origin);
+    if (officialOrigin && shareCode && !isLocal && location.origin !== officialOrigin) {
+      location.replace(officialOrigin + location.pathname + '?sharecode=' + encodeURIComponent(shareCode));
+    }
+  })();
+
   if (!config || !window.WorkBuddyCloud) {
     document.getElementById('login-status').textContent = '云服务配置缺失，无法使用。';
     return;
