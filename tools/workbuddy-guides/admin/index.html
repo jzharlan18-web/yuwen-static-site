@@ -26,6 +26,9 @@
     .state-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
     .state-starred { background: rgba(215,164,65,0.18); color: #8a6414; }
     .state-pending { background: rgba(47,111,115,0.14); color: var(--teal); }
+    .admin-item img.admin-shot { cursor: zoom-in; }
+    .img-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: flex; align-items: center; justify-content: center; z-index: 999; cursor: zoom-out; padding: 24px; }
+    .img-lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 12px 48px rgba(0,0,0,0.5); }
   </style>
 </head>
 <body>
@@ -46,7 +49,7 @@
     <section class="page-title">
       <p class="crumb"><a href="../index.html">WorkBuddy 使用说明</a> / 留言管理</p>
       <h1>留言管理</h1>
-      <p class="lead">仅站长使用。未精选的留言只有这里能看到；点星后先核对公开预览，确认后才会展示在对应说明页。</p>
+      <p class="lead">仅站长使用。未精选的留言只有这里能看到；点星后先核对公开预览，确认后才会展示在对应说明页。用户上传的截图显示在每条留言文字下方，点击可放大。</p>
     </section>
 
     <section class="section" id="login-view" hidden>

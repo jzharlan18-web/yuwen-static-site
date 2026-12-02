@@ -189,6 +189,20 @@
   filterEl.addEventListener('change', render);
   document.getElementById('reload').addEventListener('click', function () { boot(); });
 
+  /* ---- 截图查看：点击放大，Esc 或点击空白关闭 ---- */
+  listEl.addEventListener('click', function (event) {
+    var img = event.target.closest('img.admin-shot');
+    if (!img) return;
+    var box = document.createElement('div');
+    box.className = 'img-lightbox';
+    box.innerHTML = '<img src="' + img.getAttribute('src') + '" alt="截图放大查看">';
+    box.addEventListener('click', function () { box.remove(); });
+    document.addEventListener('keydown', function onKey(e) {
+      if (e.key === 'Escape') { box.remove(); document.removeEventListener('keydown', onKey); }
+    });
+    document.body.appendChild(box);
+  });
+
   /* ---- 启动（含 WorkBuddy 回调分发） ---- */
   async function boot() {
     var url = new URL(location.href);
