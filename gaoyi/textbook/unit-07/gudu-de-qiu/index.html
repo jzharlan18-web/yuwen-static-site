@@ -1,61 +1,144 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>故都的秋（两课时） - 高一语文</title>
-  <link rel="stylesheet" href="../../../../assets/css/style.css">
-  <style>
-    body { margin: 0; background: #171a1e; }
-    .lesson-bar {
-      height: 44px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 0 16px;
-      background: #23272b;
-      border-bottom: 1px solid #4a4a44;
-      color: #f5f0e7;
-      font-size: 15px;
-    }
-    .lesson-bar a {
-      color: #f5f0e7;
-      text-decoration: none;
-      border: 1px solid #777166;
-      border-radius: 6px;
-      padding: 5px 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-    .lesson-bar a:hover { background: #3a3f43; }
-    .lesson-bar .title { font-weight: 700; letter-spacing: .02em; }
-    .lesson-bar .spacer { flex: 1; }
-    .lesson-bar .hint { color: #b9b0a2; font-size: 13px; }
-    #deck-frame {
-      display: block;
-      width: 100%;
-      height: calc(100vh - 44px);
-      border: 0;
-      background: #171a1e;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>故都的秋（两课时）｜高一语文</title>
+<style>
+:root{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#222;background:#f4f1e9;line-height:1.8}*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:clamp(1rem,4vw,3rem)}header,section{background:#fff;padding:clamp(1.25rem,3vw,2.5rem);margin-bottom:1.5rem;border-radius:.6rem;border:1px solid #ded8cb}header{border-top:6px solid #8a3b2c}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.25}h2{font-size:clamp(1.5rem,3vw,2.2rem);color:#71392f}h3{font-size:1.25rem}p,li,summary{font-size:clamp(1.08rem,1.7vw,1.3rem)}p{white-space:pre-wrap;overflow-wrap:anywhere}details{border-left:4px solid #ad7256;background:#faf7f1;padding:.7rem 1rem;margin:1rem 0}summary{cursor:pointer;font-weight:600}summary:focus-visible{outline:3px solid #356c9b;outline-offset:3px}.comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}.comparison>div{background:#f7f5f0;padding:1rem;border-radius:.4rem}.original{font-family:serif;font-size:1.25em;line-height:2}.meta{color:#605c55}@media print{body{background:white}main{max-width:none;padding:0}section,header{break-inside:avoid;border:0;border-bottom:1px solid #ccc;border-radius:0}details{display:block}}
+
+:root{--paper:#f4f1e9;--ink:#272320;--muted:#625950;--accent:#793c2f;--border:#ded8cb;--body:clamp(1.45rem,3.15vw,2.25rem);--quote:clamp(1.7rem,3.4vw,2.4rem);--heading:clamp(1.55rem,3.1vw,2.45rem)}
+body{background:var(--paper);color:var(--ink)}
+body.large{--body:clamp(1.75rem,3.9vw,2.75rem);--quote:clamp(2rem,4.2vw,3rem);--heading:clamp(1.85rem,3.8vw,2.8rem)}
+main{max-width:1160px;padding:clamp(12px,3.2vw,42px);overflow-wrap:anywhere}
+header,section{padding:clamp(1rem,3.1vw,2.5rem);border-radius:12px;margin:0 0 1.25rem}
+header h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:clamp(2.7rem,6vw,4.2rem);margin:.05em 0 .2em}
+main p,main li,main summary{font-size:var(--body);line-height:1.65;margin:.42em 0}
+main h2{font-size:var(--heading);line-height:1.35;margin:0 0 .5em}
+main h3{font-size:var(--body);color:var(--accent);line-height:1.3;margin:.15em 0 .4em}
+main p.original{font-family:"Songti SC","STSong","SimSun",serif;font-size:var(--quote);line-height:1.7;border-left:4px solid #ad7256;background:#faf7f1;padding:.48em .65em}
+main p.meta,main footer{font-size:clamp(1rem,2vw,1.4rem);color:var(--muted)}
+main details{border-radius:0 8px 8px 0;padding:.48em .8em}
+main summary{margin:.1em 0;color:var(--accent)}
+main details[open] p{border-top:1px solid var(--border);padding-top:.4em}
+section{scroll-margin-top:136px}
+#p1,#p8{border-top:5px solid var(--accent);background:#fffcf6}
+.toolbar{position:sticky;top:0;z-index:20;background:#fdfbf6;border-bottom:1px solid var(--border)}
+.bar-inner{display:flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:1160px;margin:auto;padding:8px clamp(8px,3.2vw,42px)}
+.bar-inner a,.bar-inner button{display:inline-block;padding:5px 9px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--accent);text-decoration:none;font:600 14px/1.5 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.bar-inner [hidden]{display:none!important}
+.bar-inner #font-mode[aria-pressed=true],.bar-inner a:hover,.bar-inner button:hover{background:#743e30;color:#fff}
+#board-tools{display:inline-flex;gap:6px}
+#board-tools #wbFab,#board-tools #wbCapture{position:static!important;box-shadow:none;min-height:auto;opacity:1;font:600 14px/1.5 system-ui,sans-serif;transform:none!important;touch-action:manipulation}
+#board-tools #wbCapture[hidden]{display:none}
+:focus-visible{outline:3px solid #366281;outline-offset:2px}
+@media(max-width:620px){.comparison{grid-template-columns:1fr}}
+@media print{.toolbar{display:none}main p,main li,main summary,main p.original{font-size:13pt}main h2,main h3{font-size:16pt}}
+
+</style>
 </head>
 <body>
-  <div class="lesson-bar">
-    <a href="../../index.html">← 返回教材课文</a>
-    <span class="title">故都的秋（两课时）· 悲凉的秋，为什么值得眷恋？</span>
-    <span class="spacer"></span>
-    <span class="hint">← / → 翻页 · 点击虚线框揭示答案 · 建议 F11 全屏</span>
-  </div>
-  <iframe id="deck-frame" src="deck.html" title="故都的秋（两课时）课堂演示" allowfullscreen autofocus></iframe>
-
-  <script
-    src="../../../../assets/js/classroom-whiteboard.js"
-    data-lesson-title="故都的秋（两课时）"
-    data-whiteboard-url="../../../../tools/whiteboard/index.html"
-  ></script>
-  <script src="../../../../assets/js/whiteboard-launcher.js"></script>
+<nav class="toolbar" aria-label="课堂导航">
+<div class="bar-inner"><a id="back" href="../../index.html">返回教材</a><a href="#p1">第一课时</a><a href="#p8">第二课时</a><button type="button" id="font-mode" aria-pressed="false">投屏大字</button><span id="board-tools"></span></div>
+</nav>
+<main>
+<header><h1>故都的秋</h1><p class="meta">郁达夫 · 统编高中语文必修上册第七单元 · 两课时，每课时40分钟</p></header>
+<section id="p1"><h2>第一课时｜这样的秋味，是怎样写出来的？</h2>
+<p>全课问题：明明是“悲凉”的秋，郁达夫为什么偏要去“饱尝”，到结尾还舍不得它走？</p>
+<p>本节要留下：一处朗读停顿标记、两处不同感官的批注、一则约100字的评点。</p>
+</section>
+<section id="p2"><h2>01｜初读：别先报三个字 · 0–5分钟</h2>
+<p>翻到写景段。先独立圈一个让你感觉到秋意的词，写一句理由，再回首段找概括秋味的句子。</p>
+<p>把你圈的词换掉，眼前或耳边有什么不同？把第一笔留在任务单上。</p>
+</section>
+<section id="p3"><h2>02｜对读：同一句，两种读法 · 5–10分钟</h2>
+<p class="original">可是啊，北国的秋，却特别地来得清，来得静，来得悲凉。</p>
+<p>各标一处停顿。同桌把同一句读两遍：先连贯快读，再按自己标的停顿读。写下：我停在____，这样读让我听出____。</p>
+<details><summary>作答后点拨：停顿改变了什么？</summary><p>试着在三个“来得”之间顿开：感受一层一层展开。停法可以不同，关键是说清停在哪儿、听出了什么。</p></details>
+</section>
+<section id="p4"><h2>03｜慢读：有声音，还能读出“静”吗？ · 10–20分钟</h2>
+<p>从写景段找两处不同感官的细节。每条批注都写清：位置和词句 → 感官 → 读感和理由。</p>
+<p>交换任务单：同桌只追问一处“你从哪个字词读出这种感受？”自己补一句，保留原批注。</p>
+<details><summary>取证卡住时再点：回读哪两处？</summary><p>对读院落里的“驯鸽的飞声”和槐蕊段的“声音也没有”。这是什么样的声响？没有声音的一处，作者又凭什么感到秋意？</p></details>
+</section>
+<section id="p5"><h2>04｜比较：为什么详写破屋小院？ · 20–29分钟</h2>
+<div class="comparison">
+<div><h3>回读名胜</h3><p>圈一圈：作者想起了什么？哪些是一处点一景？</p></div>
+<div><h3>回读院落</h3><p>画一画：作者看了什么、听了什么、怎样看？细写到了哪一步？</p></div>
+</div>
+<p>同桌互问：如果小院也只写成一个景名，读者会少读到什么？各写一句比较后的解释。</p>
+<details><summary>比较后点拨：详写多出的是什么？</summary><p>“总要想起”并不表示排斥名胜。院落的“细数”多写了人怎样看：不是扫一眼，而是慢下来，把漏下的日光一点点看清。</p></details>
+</section>
+<section id="p6"><h2>05｜独立评点：把取舍写清楚 · 29–38分钟</h2>
+<p>独立写6分钟：自选一段，写约100字评点。互读1分钟：只圈一处缺证据或缺解释的地方。自己修订2分钟。</p>
+<p>验收三点：有详略比较，有具体词句，能说出表达效果。</p>
+</section>
+<section id="p7"><h2>06｜圈一句，交任务单 · 38–40分钟</h2>
+<p>圈出评点里最能解释选景取舍的一句，连同最初的批注交上来。</p>
+</section>
+<section id="p8"><h2>第二课时｜这样的秋，为什么值得眷恋？</h2>
+<p>本节要留下：一则有跨段证据的短评，一段经同桌盲读的校园微写。</p>
+</section>
+<section id="p9"><h2>01｜对读首尾：先写自己的判断 · 0–5分钟</h2>
+<p>只凭“悲凉”，能判断作者不喜欢北国的秋吗？先别讨论，在首段和篇末各圈一处词句，写下初判。</p>
+<details><summary>初判后点拨：两个判断能放在一起吗？</summary><p>“悲凉”是景物带来的感受；“饱尝”和篇末想留住秋天的愿望，写的是作者对这种感受的态度。两者可以并存。</p></details>
+</section>
+<section id="p10"><h2>02｜槐蕊与秋枣：反例能推翻什么？ · 5–13分钟</h2>
+<div class="comparison">
+<div><h3>槐蕊段</h3><p>圈一处措辞：作者察觉到什么？这一段读来是什么色调？</p></div>
+<div><h3>秋枣段</h3><p>圈一处措辞：作者最赏识的是枣子怎样的时候？</p></div>
+</div>
+<p>辨析两句话：“写到的秋景都悲凉。”“有秋枣，所以全文并不悲凉。”哪句话需要加限制？同桌互相质疑，各自重写。</p>
+<details><summary>改写后点拨：这一段与全篇，有何区别？</summary><p>秋枣段写到“佳日”，能反驳“处处悲凉”，却不能凭一处局部就推翻全文的总体感受。</p></details>
+</section>
+<section id="p11"><h2>03｜读议论：“特别深”是中国独有吗？ · 13–19分钟</h2>
+<p>标出两类依据：①谁会感秋？②为什么说中国文人与秋的关系“特别深”？同桌互查一条：这个例子究竟能说明什么？</p>
+<details><summary>互查后点拨：区分“有没有”和“积累得怎样”。</summary><p>作者谈到外国诗人也写秋，说明感秋不是中国独有；“秋士”及《秋声》《赤壁赋》等例子，说的是中国语言和文学中的咏秋积累。</p></details>
+</section>
+<section id="p12"><h2>04｜写短评：回答全课问题 · 19–29分钟</h2>
+<p>独立写7分钟：用一处秋景和一处抒情语句，解释悲凉的秋为何值得眷恋；再用议论段的一个例子，说明何以“特别深”。</p>
+<p>互查1分钟：这是你的结论，还是原文已经能证明的？自己用2分钟补证或改写。</p>
+</section>
+<section id="p13"><h2>05｜校园微写：同一处小景，留哪一笔？ · 29–38分钟</h2>
+<p>独立写6分钟：选一处校园里容易忽略的景物，用两处细节写一种感受，60–100字，不直说“我很……”。</p>
+<p>同桌盲读2分钟：只说读出什么、凭哪一笔。最后1分钟：写下自己要留下或删改的一笔及理由。</p>
+</section>
+<section id="p14"><h2>06｜交单，最后一句由你写 · 38–40分钟</h2>
+<p>交短评和微写。请一位同学用自己的话补上板书最后一句。</p>
+<p>课后：把校园微写改成120–180字，再用约50字说清自己借用了课文的哪一种写法。</p>
+</section>
+<footer>课文片段引自郁达夫《故都的秋》（统编高中语文必修上册）。阅读时请回到课本原文。</footer>
+</main>
+<script src="../../../../assets/js/whiteboard-launcher.js" defer></script>
+<script>
+(() => {
+  const mode = document.querySelector('#font-mode');
+  const toolbar = document.querySelector('.toolbar');
+  const board = document.querySelector('#board-tools');
+  const setMode = (on) => {
+    document.body.classList.toggle('large', on);
+    mode.setAttribute('aria-pressed', String(on));
+    mode.textContent = on ? '恢复字号' : '投屏大字';
+  };
+  const syncGap = () => {
+    document.querySelectorAll('section[id]').forEach(s => s.style.scrollMarginTop = `${toolbar.offsetHeight + 12}px`);
+  };
+  mode.addEventListener('click', () => {
+    const anchor = [...document.querySelectorAll('main > section')].find(s => s.getBoundingClientRect().bottom > toolbar.offsetHeight);
+    const y = anchor?.getBoundingClientRect().top;
+    setMode(mode.getAttribute('aria-pressed') !== 'true');
+    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - y);
+  });
+  window.addEventListener('resize', syncGap);
+  window.addEventListener('DOMContentLoaded', () => {
+    for (const id of ['wbFab', 'wbCapture']) {
+      const el = document.getElementById(id);
+      if (el) board.append(el);
+    }
+    if (location.protocol === 'file:' || location.pathname.includes('/static-html/')) document.querySelector('#back').hidden = true;
+    syncGap();
+  });
+})();
+</script>
 </body>
 </html>
