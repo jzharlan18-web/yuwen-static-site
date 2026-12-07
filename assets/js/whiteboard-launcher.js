@@ -47,7 +47,7 @@
     var sc = '';
     try {
       var code = localStorage.getItem('wbShareCode');
-      if (code && location.origin === 'https://yuwen-feedback-97434.app.workbuddy.host') {
+      if (code && /\.app\.workbuddy\.host$/.test(location.hostname)) {
         sc = '&sharecode=' + encodeURIComponent(code);
       }
     } catch (e) { }
