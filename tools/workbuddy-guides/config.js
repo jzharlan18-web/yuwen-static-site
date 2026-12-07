@@ -8,7 +8,7 @@
    * 镜像站内一律以当前 location.origin 为准，本值不参与站内判定。 */
   var CANONICAL_ORIGIN = 'https://rgjazx.app.workbuddy.host';
   /* 最后已知访问码，仅作兜底；URL 带 ?sharecode= 时会被覆盖并写入 localStorage。 */
-  var FALLBACK_CODE = 'LY77O6BQ33';
+  var FALLBACK_CODE = '2HRXKFZDMP';
 
   var isMirror = /\.app\.workbuddy\.host$/.test(location.hostname);
   var code = FALLBACK_CODE;
