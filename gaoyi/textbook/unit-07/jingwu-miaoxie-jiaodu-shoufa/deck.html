@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>描写景物的常见角度和手法 · 图解速记</title>
+<style>
+  /* ============ 基础变量 ============ */
+  :root{
+    --paper:#f6f2e8;
+    --ink:#2d2a26;
+    --ink-soft:#5c574f;
+    --line:#e2dccb;
+    --angle:#1d6f78;          /* 角度篇主色：青碧 */
+    --angle-bg:#e8f3f3;
+    --angle-deep:#0f4c54;
+    --skill:#b14b35;          /* 手法篇主色：赭红 */
+    --skill-bg:#fbf0eb;
+    --skill-deep:#84351f;
+    --gold:#b8893b;
+    --card:#fffdf8;
+    --shadow:0 2px 10px rgba(60,50,30,.07);
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.75;
+    font-size:15.5px;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px 70px;}
+
+  /* ============ 页头 ============ */
+  header.hero{
+    text-align:center;
+    padding:54px 24px 34px;
+    background:
+      radial-gradient(circle at 18% 20%,rgba(29,111,120,.10),transparent 42%),
+      radial-gradient(circle at 84% 80%,rgba(177,75,53,.10),transparent 42%);
+    border-bottom:1px solid var(--line);
+    margin-bottom:30px;
+  }
+  .hero .kicker{
+    display:inline-block;
+    font-size:13px;letter-spacing:.42em;
+    color:var(--gold);font-weight:700;
+    margin-bottom:14px;padding-left:.42em;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(26px,4.6vw,40px);
+    font-weight:900;letter-spacing:.06em;
+    color:var(--ink);
+  }
+  .hero .hero-sub{
+    margin-top:14px;font-size:15px;color:var(--ink-soft);
+  }
+  .hero .key-idea{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:14px;
+    margin-top:24px;
+  }
+  .key-idea .chip{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:9px 20px;font-size:14.5px;
+    box-shadow:var(--shadow);
+  }
+  .chip b{font-family:var(--serif);}
+  .chip.angle b{color:var(--angle);}
+  .chip.skill b{color:var(--skill);}
+
+  /* ============ 总览知识树 ============ */
+  .overview{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:26px 26px 22px;box-shadow:var(--shadow);
+    margin-bottom:42px;
+  }
+  .overview h2{
+    font-family:var(--serif);font-size:19px;text-align:center;
+    letter-spacing:.18em;margin-bottom:20px;color:var(--ink);
+  }
+  .tree{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+  .tree-col{
+    flex:1 1 320px;min-width:280px;border-radius:12px;padding:18px 20px;
+  }
+  .tree-col.angle{background:var(--angle-bg);border:1px solid #c6e0e0;}
+  .tree-col.skill{background:var(--skill-bg);border:1px solid #eed3c8;}
+  .tree-col h3{
+    font-family:var(--serif);font-size:17px;margin-bottom:10px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .tree-col.angle h3{color:var(--angle-deep);}
+  .tree-col.skill h3{color:var(--skill-deep);}
+  .tree-col h3 .tag{
+    font-family:var(--sans);font-size:12px;font-weight:500;
+    background:rgba(255,255,255,.75);border-radius:6px;padding:2px 8px;
+  }
+  .tree-col ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+  .tree-col li{
+    font-size:13.5px;background:rgba(255,255,255,.85);
+    border-radius:8px;padding:4px 11px;color:var(--ink);
+    border:1px solid rgba(0,0,0,.05);
+  }
+
+  /* ============ 篇章标题 ============ */
+  .part-title{
+    display:flex;align-items:center;gap:14px;
+    margin:44px 0 20px;
+  }
+  .part-title .no{
+    width:46px;height:46px;border-radius:12px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:22px;font-weight:900;color:#fff;
+  }
+  .part-title.angle .no{background:var(--angle);}
+  .part-title.skill .no{background:var(--skill);}
+  .part-title h2{font-family:var(--serif);font-size:23px;letter-spacing:.05em;}
+  .part-title .hint{font-size:13.5px;color:var(--ink-soft);margin-top:2px;}
+  .part-title::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  /* ============ 卡片网格 ============ */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+    break-inside:avoid;page-break-inside:avoid;
+    border-top:4px solid var(--angle);
+  }
+  .part-skill .card{border-top-color:var(--skill);}
+  .card.wide{grid-column:1 / -1;}
+  .card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;}
+  .num{
+    flex:none;width:30px;height:30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-weight:700;font-size:15px;color:#fff;
+    background:var(--angle);
+  }
+  .part-skill .num{background:var(--skill);}
+  .card-head .names h3{
+    font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.3;
+  }
+  .nick{
+    display:inline-block;margin-top:3px;font-size:12.5px;
+    color:var(--angle-deep);background:var(--angle-bg);
+    border-radius:6px;padding:1px 9px;
+  }
+  .part-skill .nick{color:var(--skill-deep);background:var(--skill-bg);}
+  .say{font-size:14.5px;color:var(--ink-soft);margin-bottom:12px;}
+  .say .lead{font-weight:700;color:var(--ink);}
+  .demo{
+    margin-top:auto;background:#faf7ee;border-left:3px solid var(--gold);
+    border-radius:0 8px 8px 0;padding:10px 14px;font-size:14px;
+  }
+  .demo .demo-tag{
+    font-size:12px;font-weight:700;color:var(--gold);
+    letter-spacing:.15em;display:block;margin-bottom:3px;
+  }
+  .demo p{margin:0;}
+  .demo p+p{margin-top:6px;}
+  .demo .src{color:var(--ink-soft);font-size:12.5px;}
+  .demo em{font-style:normal;color:var(--skill-deep);font-weight:500;}
+  .part-angle .demo em{color:var(--angle-deep);}
+
+  /* 五感小标签 */
+  .senses{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 12px;}
+  .sense{
+    text-align:center;background:#f4f9f9;border:1px solid #d3e7e7;
+    border-radius:10px;padding:9px 4px;
+  }
+  .sense .ico{font-size:19px;display:block;margin-bottom:2px;}
+  .sense b{font-size:13.5px;color:var(--angle-deep);display:block;}
+  .sense span{font-size:11.5px;color:var(--ink-soft);}
+
+  /* 动静结合子项 */
+  .sub-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+  .sub-list .sub{
+    background:#fdf6f3;border:1px solid #f0ddd4;border-radius:10px;
+    padding:9px 13px;font-size:13.8px;
+  }
+  .sub-list .sub b{color:var(--skill-deep);font-family:var(--serif);}
+
+  /* ============ 结尾口诀 ============ */
+  .verse{
+    margin-top:48px;text-align:center;
+    background:linear-gradient(135deg,#fbf6ea,#f5efe2);
+    border:1px solid var(--line);border-radius:16px;
+    padding:34px 24px;box-shadow:var(--shadow);
+  }
+  .verse h2{
+    font-family:var(--serif);font-size:18px;letter-spacing:.3em;
+    color:var(--gold);margin-bottom:18px;padding-left:.3em;
+  }
+  .verse p{
+    font-family:var(--serif);font-size:clamp(17px,2.6vw,22px);
+    line-height:2.1;letter-spacing:.12em;color:var(--ink);
+  }
+  .verse .tip{
+    margin-top:16px;font-family:var(--sans);font-size:13.5px;
+    color:var(--ink-soft);letter-spacing:.05em;
+  }
+
+  footer{
+    text-align:center;margin-top:30px;font-size:12.5px;color:#9a9384;
+    letter-spacing:.1em;
+  }
+
+  /* ============ 手机端 ============ */
+  @media (max-width:720px){
+    body{font-size:15px;}
+    .wrap{padding:0 14px 50px;}
+    .grid{grid-template-columns:1fr;}
+    .card.wide{grid-column:auto;}
+    .senses{grid-template-columns:repeat(3,1fr);}
+    header.hero{padding:40px 16px 28px;}
+    .part-title h2{font-size:20px;}
+  }
+
+  /* ============ A4 打印适配 ============ */
+  @media print{
+    @page{size:A4;margin:12mm 11mm;}
+    body{background:#fff;font-size:11.2px;line-height:1.55;}
+    .wrap{max-width:100%;padding:0;}
+    header.hero{
+      padding:6mm 0 5mm;margin-bottom:5mm;
+      background:none;border-bottom:1.5px solid #999;
+    }
+    .hero h1{font-size:23px;}
+    .hero .hero-sub{margin-top:6px;font-size:11.5px;}
+    .hero .key-idea{margin-top:12px;gap:8px;}
+    .key-idea .chip{box-shadow:none;padding:4px 12px;font-size:11px;}
+    .overview{
+      box-shadow:none;margin-bottom:6mm;padding:10px 14px 8px;
+      border-radius:10px;
+    }
+    .overview h2{font-size:14px;margin-bottom:8px;}
+    .tree-col{padding:9px 12px;min-width:0;}
+    .tree-col h3{font-size:12.5px;margin-bottom:5px;}
+    .tree-col li{font-size:10.5px;padding:2px 7px;}
+    .part-title{margin:7mm 0 3mm;gap:9px;}
+    .part-title .no{width:30px;height:30px;font-size:15px;border-radius:8px;}
+    .part-title h2{font-size:16px;}
+    .part-title .hint{font-size:10.5px;}
+    .grid{gap:8px;}
+    .card{
+      padding:10px 13px;box-shadow:none;border-radius:9px;
+      border-top-width:3px;
+    }
+    .num{width:22px;height:22px;font-size:11.5px;}
+    .card-head{gap:8px;margin-bottom:5px;}
+    .card-head .names h3{font-size:13.5px;}
+    .nick{font-size:10px;padding:0 6px;margin-top:2px;}
+    .say{font-size:11px;margin-bottom:7px;line-height:1.6;}
+    .demo{padding:6px 10px;font-size:10.8px;line-height:1.55;}
+    .demo .src{font-size:10px;}
+    .senses{gap:5px;margin-bottom:7px;}
+    .sense{padding:5px 2px;}
+    .sense .ico{font-size:14px;}
+    .sense b{font-size:10.5px;}
+    .sense span{font-size:9.5px;}
+    .sub-list .sub{padding:5px 9px;font-size:10.8px;}
+    .sub-list{gap:5px;margin-bottom:7px;}
+    .verse{margin-top:8mm;padding:14px 18px;box-shadow:none;}
+    .verse h2{font-size:13px;margin-bottom:8px;}
+    .verse p{font-size:14px;line-height:1.9;}
+    .verse .tip{font-size:10.5px;margin-top:8px;}
+    footer{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 页头 ============ -->
+<header class="hero">
+  <span class="kicker">语文写景 · 图解速记</span>
+  <h1>描写景物的常见角度和手法</h1>
+  <p class="hero-sub">初中也能一看就懂：每个知识点都配了"打个比方"和"课本里的例子"</p>
+  <div class="key-idea">
+    <span class="chip angle"><b>描写角度</b>＝你站在哪儿、用什么去<b>看</b></span>
+    <span class="chip skill"><b>描写手法</b>＝拿起笔后用什么笔法去<b>写</b></span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 总览 ============ -->
+  <section class="overview">
+    <h2>知识地图 · 一图总览</h2>
+    <div class="tree">
+      <div class="tree-col angle">
+        <h3>一、描写角度 <span class="tag">解决"怎么看"</span></h3>
+        <ul>
+          <li>定点观察</li><li>移步换景</li><li>定景换点</li>
+          <li>远近高低</li><li>五感角度</li>
+        </ul>
+      </div>
+      <div class="tree-col skill">
+        <h3>二、描写手法 <span class="tag">解决"怎么写"</span></h3>
+        <ul>
+          <li>动静结合</li><li>虚实结合</li><li>正侧面结合</li>
+          <li>点面结合</li><li>工笔描写</li><li>白描</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 第一篇：描写角度 ============ -->
+  <div class="part-angle">
+    <div class="part-title angle">
+      <span class="no">壹</span>
+      <div>
+        <h2>描写角度</h2>
+        <div class="hint">动笔之前先想：我的脚步怎么动、视线往哪儿放、调动哪几种感官</div>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <!-- 1 定点观察 -->
+      <article class="card">
+        <div class="card-head">
+          <span class="num">1</span>
+          <div class="names">
+            <h3>定点观察</h3>
+            <span class="nick">脚不动，眼睛转着看</span>
+          </div>
+        </div>
+        <p class="say"><span class="lead">打个比方：</span>你站在升旗台上不动，转头依次看教学楼、操场、花坛——<b>立足点始终是同一个</b>，视线按顺序扫过四周。</p>
+        <div class="demo">
+          <span class="demo-tag">看例子</span>
+          <p>我站在湖边一动不动：脚下是层层浪波，眼前是满湖荷叶，抬眼是远处的青山，仰头又见一行白鹭飞过。</p>
+        </div>
+      </article>
+
+      <!-- 2 移步换景 -->
+      <article class="card">
+        <div class="card-head">
+          <span class="num">2</span>
+          <div class="names">
+            <h3>移步换景</h3>
+            <span class="nick">走一路，写一路</span>
+          </div>
+        </div>
+        <p class="say"><span class="lead">打个比方：</span>像拍旅行 vlog，<b>人走到哪儿，镜头就跟到哪儿</b>，景色随着脚步不断变换。常用于游记、参观记。</p>
+        <div class="demo">
+          <span class="demo-tag">课本实例</span>
+          <p><em>从小丘西行百二十步，隔篁竹，闻水声……伐竹取道，下见小潭。</em></p>
+          <p class="src">——柳宗元《小石潭记》：随行走路线，先闻水声、再寻小道、最后见到小潭。</p>
+        </div>
+      </article>
+
+      <!-- 3 定景换点 -->
+      <article class="card">
+        <div class="card-head">
+          <span class="num">3</span>
+          <div class="names">
+            <h3>定景换点</h3>
+            <span class="nick">景物不动，人围着它转</span>
+          </div>
+        </div>
+        <p class="say"><span class="lead">打个比方：</span>围着一尊雕像转圈，正面、侧面、背面各看一遍。<b>被写的景物不变，观察的位置不断变</b>。注意和"移步换景"区分：移步换景写的是<em>一路不同的景</em>，定景换点写的是<em>同一个景的不同面</em>。</p>
+        <div class="demo">
+          <span class="demo-tag">课本实例</span>
+          <p><em>横看成岭侧成峰，远近高低各不同。</em></p>
+          <p class="src">——苏轼《题西林壁》：同一座庐山，横看、侧看、远看、近看，模样各不相同。</p>
+        </div>
+      </article>
+
+      <!-- 4 远近高低 -->
+      <article class="card">
+        <div class="card-head">
+          <span class="num">4</span>
+          <div class="names">
+            <h3>远近高低</h3>
+            <span class="nick">会"变焦"、会"仰拍俯拍"</span>
+          </div>
+        </div>
+        <p class="say"><span class="lead">打个比方：</span>像用手机拍照——拉远是<b>远景</b>（写整体气势），拉近是<b>近景</b>（写细节纹理）；抬头仰拍、低头俯拍、平视前方，画面就有了层次。</p>
+        <div class="demo">
+          <span class="demo-tag">看例子</span>
+          <p>远看，整片梅林像天边一抹粉霞（远景）；走近才看清花瓣上滚动的露珠（近景）。抬头是枝头雀跃的小鸟（高），低头是落英铺满的小径（低）。</p>
+        </div>
+      </article>
+
+      <!-- 5 感觉角度（五感）宽卡 -->
+      <article class="card wide">
+        <div class="card-head">
+          <span class="num">5</span>
+          <div class="names">
+            <h3>感觉角度（五感写景法）</h3>
+            <span class="nick">不止用眼睛，五官全上场</span>
+          </div>
+        </div>
+        <p class="say"><span class="lead">打个比方：</span>写景不能只当"照相机"，还要当"录音机＋气味探测仪"。把五种感官都调动起来，读者就像<b>身临其境</b>。</p>
+        <div class="senses">
+          <div class="sense"><span class="ico">👀</span><b>视觉</b><span>颜色·形状·光影</span></div>
+          <div class="sense"><span class="ico">👂</span><b>听觉</b><span>声响·动静</span></div>
+          <div class="sense"><span class="ico">👃</span><b>嗅觉</b><span>香·臭·气味</span></div>
+          <div class="sense"><span class="ico">✋</span><b>触觉</b><span>冷暖·软硬·干湿</span></div>
+          <div class="sense"><span class="ico">👅</span><b>味觉</b><span>酸·甜·苦·咸</span></div>
+        </div>
+        <div class="demo">
+          <span class="demo-tag">看例子 · 一个"春到校园"写齐五感</span>
+          <p>眼里是嫩绿的柳芽（<em>视觉</em>），耳边是琅琅书声和雀鸣（<em>听觉</em>），空气里飘着青草和泥土的气息（<em>嗅觉</em>），微风拂在脸上暖融融的（<em>触觉</em>），咬一口刚买的草莓，酸甜漫开（<em>味觉</em>）。</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- ============ 第二篇：描写手法 ============ -->
+  <div class="part-skill">
+    <div class="part-title skill">
+      <span class="no">贰</span>
+      <div>
+        <h2>描写手法</h2>
+        <div class="hint">角度选好了，接着想：用什么笔法把景物写活、写出味道</div>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <!-- 6 动静结合 -->
+      <article class="card wide">
+        <div class="card-head">
+          <span class="num">1</span>
+          <div class="names">
+            <h3>动静结合</h3>
+            <span class="nick">安静的画面里添一点"动"</span>
+          </div>
+        </div>
+        <p class="say"><span class="lead">打个比方：</span>一张照片如果全是静止的东西，容易显得呆板；添上飞鸟、流水、人影，画面立刻"活"了。常见三种玩法——</p>
+        <div class="sub-list">
+          <div class="sub"><b>以动衬静：</b>用声响、动作反衬环境的安静。例：<em>蝉噪林逾静，鸟鸣山更幽。</em>（正因为有蝉鸣鸟叫，才显出山林的幽静）——王籍《入若耶溪》</div>
+          <div class="sub"><b>以静衬动：</b>先写全场安静，再让一个动作突然出现，动就格外醒目。例：江面平得像一面镜子，忽然"泼剌"一声，一条白鱼跃出水面。</div>
+          <div class="sub"><b>化静为动：</b>把不会动的景物写出动感。例：<em>山舞银蛇，原驰蜡象。</em>——毛泽东《沁园春·雪》，覆雪的山峦像银蛇在舞动、白象在奔跑。</div>
+        </div>
+      </article>
+
+      <!-- 7 虚实结合 -->
+      <article class="card">
+        <div class="card-head">
+          <span class="num">2</span>
+          <div class="names">
+            <h3>虚实结合</h3>
+            <span class="nick">眼前的景＋脑中的景</span>
+          </div>
+        </div>
+        <p class="say"><span class="lead">打个比方：</span><b>实</b>是眼前真实看见的"照片"，<b>虚</b>是由它引发的联想、想象和回忆。虚实穿插，景才有情味和纵深。</p>
+        <div class="demo">
+          <span class="demo-tag">课本实例</span>
+          <p><em>飞流直下三千尺，疑是银河落九天。</em></p>
+          <p class="src">——李白《望庐山瀑布》：眼前瀑布是"实"，怀疑它是九天落下的银河，是想象的"虚"。</p>
+        </div>
+      </article>
+
+      <!-- 8 正侧面结合 -->
+      <article class="card">
+        <div class="card-head">
+          <span class="num">3</span>
+          <div class="names">
+            <h3>正侧面结合</h3>
+            <span class="nick">直接写＋旁人反应烘托</span>
+          </div>
+        </div>
+        <p class="say"><span class="lead">打个比方：</span><b>正面</b>是直接说"这花真香"；<b>侧面</b>是写"蜜蜂蝴蝶成群绕着它飞"，一个"香"字不提，花香却扑面而来。</p>
+        <div class="demo">
+          <span class="demo-tag">课本实例</span>
+          <p><em>行者见罗敷，下担捋髭须；耕者忘其犁，锄者忘其锄。</em></p>
+          <p class="src">——《陌上桑》：不直接写长相，只写过路人个个看呆，罗敷之美便可想而知。</p>
+        </div>
+      </article>
+
+      <!-- 9 点面结合 -->
+      <article class="card">
+        <div class="card-head">
+          <span class="num">4</span>
+          <div class="names">
+            <h3>点面结合</h3>
+            <span class="nick">先拍全景，再给特写</span>
+          </div>
+        </div>
+        <p class="say"><span class="lead">打个比方：</span>像拍电影——<b>面</b>是航拍大场面，粗线条勾勒整体；<b>点</b>是镜头一推，对准一个人、一件物细写。有面才有气势，有点才见真切。</p>
+        <div class="demo">
+          <span class="demo-tag">看例子 · 写庙会</span>
+          <p>整条街人山人海、灯火通明，叫卖声此起彼伏（<em>面：全景</em>）；街角一位老爷爷手起锤落，糖丝在案板上绕出一只透亮的凤凰（<em>点：特写</em>）。</p>
+        </div>
+      </article>
+
+      <!-- 10 工笔描写 -->
+      <article class="card">
+        <div class="card-head">
+          <span class="num">5</span>
+          <div class="names">
+            <h3>工笔描写</h3>
+            <span class="nick">拿放大镜，精雕细刻</span>
+          </div>
+        </div>
+        <p class="say"><span class="lead">打个比方：</span>得名于国画"工笔画"——颜色、形态、质感一层层细细铺开，用词讲究，像把景物放到放大镜底下看。</p>
+        <div class="demo">
+          <span class="demo-tag">课本实例</span>
+          <p><em>红的像火，粉的像霞，白的像雪。花里带着甜味儿；闭了眼，树上仿佛已经满是桃儿、杏儿、梨儿。</em></p>
+          <p class="src">——朱自清《春》：花色、花香、联想层层细描。</p>
+        </div>
+      </article>
+
+      <!-- 11 白描 -->
+      <article class="card wide">
+        <div class="card-head">
+          <span class="num">6</span>
+          <div class="names">
+            <h3>白描</h3>
+            <span class="nick">几笔速写，朴素传神</span>
+          </div>
+        </div>
+        <p class="say"><span class="lead">打个比方：</span>同样得名于国画。不用华丽形容词、不堆比喻，<b>只用最朴素简练的文字勾出轮廓</b>，像铅笔速写，寥寥几笔就传神。和"工笔"正好是一对反义词。</p>
+        <div class="demo">
+          <span class="demo-tag">课本实例</span>
+          <p><em>枯藤老树昏鸦，小桥流水人家，古道西风瘦马。</em></p>
+          <p class="src">——马致远《天净沙·秋思》：九个名词平平排列，不加修饰，秋日黄昏的萧瑟苍凉却扑面而来。</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- ============ 记忆口诀 ============ -->
+  <section class="verse">
+    <h2>记忆口诀</h2>
+    <p>
+      定点移步景换点，远近高低五感全；<br>
+      动静虚实正侧间，点面工笔白描鲜。
+    </p>
+    <p class="tip">用法提醒：审题时先判"角度"（怎么看），再选"手法"（怎么写）；一篇好的写景文，往往是几种角度和手法搭配着用。</p>
+  </section>
+
+  <footer>景物描写角度与手法 · 高中语文学习资料（适配 A4 打印）</footer>
+
+</div>
+<script src="../../../../assets/js/whiteboard-launcher.js" defer></script>
+</body>
+</html>
