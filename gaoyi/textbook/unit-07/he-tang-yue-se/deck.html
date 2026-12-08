@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>荷塘月色（两课时）· 读出那份不宁静</title>
+<!--
+  教师用课件 · 依据 2026-12-08 定稿备课包（01 详细教学设计／02 学生任务单）
+  操作：← → 或空格翻页；底部圆点跳转；P 打印；点击虚线框先答后揭，答案不预泄。
+  本课全程不使用AI；教师专用判定手册不进公开课件。
+  系统字体、离线、无外部依赖。
+-->
+<style>
+  :root{
+    --bg:#F4F2E9; --surface:#FFFCF4; --ink:#20332E; --muted:#5E6E67;
+    --accent:#8A633C; --soft:#E8ECE4; --line:#C7D0C7; --deco:#D9E1D8;
+    --warn:#9B5749;
+    --kai:"Songti SC","STSong","SimSun",serif;
+    --ui:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:var(--bg);overflow:hidden}
+  body{font-family:var(--ui);color:var(--ink)}
+  #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  #canvas{width:1920px;height:1080px;position:relative;transform-origin:center center;overflow:hidden;flex:none;background:var(--bg)}
+  #canvas > section{position:absolute;inset:0;display:none;padding:64px 112px 60px;flex-direction:column}
+  #canvas > section.active{display:flex}
+  /* 装饰：荷塘波纹与月 */
+  .moon{position:absolute;top:56px;right:86px;width:104px;height:104px;border-radius:50%;
+    background:#E8D9BA;opacity:.75;z-index:0}
+  .cover .moon{width:196px;height:196px;top:132px;right:126px;opacity:.85}
+  .wave{position:absolute;left:100px;right:100px;height:2px;background:var(--deco);z-index:0}
+  .wave.w1{bottom:88px}.wave.w2{bottom:60px;left:150px}.wave.w3{bottom:32px;right:150px}
+  .hd{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;
+    padding-bottom:14px;border-bottom:1px solid var(--line);font-size:23px;color:var(--muted);letter-spacing:.04em;flex:none}
+  .hd .ph{color:var(--accent);font-weight:700}
+  .hd .t{font-size:22px}
+  .body{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .kicker{font-size:25px;letter-spacing:.28em;color:var(--accent);margin-bottom:20px}
+  h1{font-size:74px;font-family:var(--kai);line-height:1.16;font-weight:600}
+  h2{font-size:50px;font-family:var(--kai);line-height:1.32;font-weight:600;margin-bottom:22px}
+  h3{font-size:32px;color:var(--accent);margin:16px 0 8px}
+  p,li{font-size:33px;line-height:1.65}
+  .sub{font-size:27px;color:var(--muted);line-height:1.7}
+  .yuan{font-family:var(--kai);font-size:37px;line-height:1.62;color:var(--ink)}
+  .yuan.sm{font-size:32px}
+  em{font-style:normal;color:var(--accent);font-weight:700}
+  b{font-weight:700}
+  .warn{color:var(--warn);font-weight:700}
+  .gap{height:20px}
+  ul,ol{padding-left:1.15em}
+  li{margin:9px 0}
+  /* 点击出示 */
+  .rv{border:2px dashed #A9B9AC;border-radius:14px;background:var(--soft);
+    padding:18px 26px;margin:16px 0;cursor:pointer;transition:background .2s;min-height:62px;flex:none}
+  .rv:hover{border-color:var(--accent)}
+  .rv .ask{color:var(--muted);font-size:28px}
+  .rv .ans{display:none;font-size:31px;line-height:1.6}
+  .rv.on{background:#E4EADF;border-color:var(--accent)}
+  .rv.on .ask{display:none}
+  .rv.on .ans{display:block}
+  /* 支架 / 结论带 / 两栏 */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 28px;flex:none}
+  .conc{background:var(--soft);border-left:8px solid var(--accent);border-radius:8px;
+    padding:18px 26px;font-size:32px;line-height:1.6;margin-top:18px}
+  .conc .tag{color:var(--accent);font-weight:700;font-size:26px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+  .col h3{margin-top:0}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .three .col{padding:20px}
+  table{width:100%;border-collapse:collapse;font-size:28px;margin-top:12px}
+  th,td{border:1px solid var(--line);padding:11px 15px;text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--accent);font-weight:700}
+  td.k{color:var(--accent);font-weight:700}
+  .blank{color:var(--accent);border-bottom:2px solid #A9B9AC;padding:0 10px}
+  .flow{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:11px 22px;font-size:28px}
+  .step b{color:var(--accent)}
+  .write{display:inline-block;border-bottom:2px solid #9AA99C;min-width:220px;height:34px;vertical-align:-6px}
+  .stamp{font-size:26px;color:var(--accent);border:1px solid var(--accent);border-radius:8px;
+    padding:8px 16px;display:inline-block;margin-top:14px}
+  /* 导航 */
+  #dots{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;z-index:20}
+  #dots button{width:12px;height:12px;border-radius:50%;border:1px solid #8E9A90;background:transparent;cursor:pointer;padding:0}
+  #dots button.on{background:var(--accent);border-color:var(--accent)}
+  #counter{position:fixed;right:20px;bottom:12px;font-size:15px;color:var(--muted);z-index:20}
+  #tip{position:fixed;left:18px;bottom:10px;font-size:14px;color:var(--muted);z-index:20}
+  #edges{position:fixed;inset:0;pointer-events:none;z-index:10}
+  #edges i{position:absolute;top:0;bottom:0;width:64px;cursor:pointer;pointer-events:auto}
+  #edges i:first-child{left:0}#edges i:last-child{right:0}
+  @media print{
+    html,body{overflow:visible;background:#fff}
+    #stage{position:static}#canvas{transform:none!important;width:100%;height:auto}
+    #canvas > section{position:relative;display:flex!important;page-break-after:always;height:1080px}
+    #dots,#counter,#tip,#edges{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="canvas">
+
+<section class="active cover">
+  <div class="moon"></div>
+  <div class="hd"><span class="ph">高一语文 · 统编必修上册第七单元</span><span class="t">2 课时 × 40 分钟</span></div>
+  <div class="body">
+    <div class="kicker">读出那份不宁静</div>
+    <h1>荷塘月色</h1>
+    <div class="gap"></div>
+    <p class="sub">朱自清｜两课时 · 文学阅读鉴赏课</p>
+    <div class="conc"><span class="tag">核心问题　</span>开篇说"心里颇不宁静"，可全文几乎没一句直接写它。<br>作者靠哪些词句，让我们既读出那份不安，又读出它被暂时安放了下来？</div>
+    <p class="sub" style="margin-top:22px">本课全程不用 AI。教师短讲不超过 4 分钟，每段讲完立刻动笔。<br>操作：← → 翻页 · 点击虚线框出示答案 · P 打印。</p>
+  </div>
+  <div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">本课约定</span><span class="t">三条目标 · 一条底线</span></div>
+  <div class="body">
+    <div class="three">
+      <div class="col"><h3>① 朗读入境</h3><p class="sub">反复读第4—6段，圈出两处语句，分别说明"优雅／朦胧／幽静"落在哪个词上。不用"很美"代替词句。</p></div>
+      <div class="col"><h3>② 析景辨情</h3><p class="sub">举两处比喻或通感，说清"把什么写成什么"；连出情绪链，<b>必须含第6段的落寞</b>。</p></div>
+      <div class="col"><h3>③ 品语写评</h3><p class="sub">品叠词与用词，当堂写约150字评点：有原句、有效果、有自己的解释。</p></div>
+    </div>
+    <div class="conc"><span class="tag">底线　</span>"借景抒情""情景交融"是标签，不是答案。<em>每个判断都要指到一个词、一句原句。</em></div>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第一课时 · 路线</span><span class="t">40 分钟</span></div>
+  <div class="body">
+    <h2>先读出那份不宁静，再看清词句怎样造景</h2>
+    <div class="flow">
+      <span class="step"><b>1-1</b> 4′ 带读＋前提验收</span>
+      <span class="step"><b>1-2</b> 8′ 圈意境</span>
+      <span class="step"><b>1-3</b> 7′ 泻浮洗笼</span>
+    </div>
+    <div class="flow">
+      <span class="step"><b>1-4</b> 7′ 通感</span>
+      <span class="step"><b>1-5</b> 10′ 独立取证</span>
+      <span class="step"><b>1-6</b> 4′ 收束交单</span>
+    </div>
+    <p class="sub">每段教师讲完，立刻在任务单上写一句。没人替你写。</p>
+    <div class="panel"><p style="font-size:30px">本课成果：任务单第1—3题＋一句"哪个词让荷塘活起来"，当堂交。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第一课时 · 环节 1-1</span><span class="t">4′ 前提验收</span></div>
+  <div class="body">
+    <h2>先读通，再读进去</h2>
+    <p class="yuan sm">"这几天心里颇不宁静。"——第1段首句</p>
+    <p class="sub">全班齐读第4—6段；指名读第1段首句；在任务单上圈出写心情的那句。</p>
+    <div class="rv"><div class="ask">▸ 点击出示：教师给的两句，各把什么写成了什么？</div><div class="ans">"缕缕清香……仿佛远处高楼上渺茫的歌声"＝<em>嗅觉写成听觉</em>；"光与影……如梵婀玲上奏着的名曲"＝<em>视觉写成听觉</em>。说不出就先给生活例句仿说，再回课文。</div></div>
+    <div class="conc"><span class="tag">验收　</span>圈对"不宁静"，说出一种感觉变成另一种——这是情绪链的起点。</div>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第一课时 · 核心问题</span><span class="t">两课时共用</span></div>
+  <div class="body">
+    <div class="kicker">一个主问题，两节课</div>
+    <h1 style="font-size:58px;line-height:1.45">开篇说"心里颇不宁静"，<br>全文几乎没一句直接写它——<br>哪一些词句，让不安被读出，又被暂时安放？</h1>
+    <div class="gap"></div>
+    <p class="sub">第一课时：看清<em>词句怎样造景</em>　→　第二课时：看清<em>情绪怎样进到景里</em>，再学着写评点。</p>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第一课时 · 环节 1-2</span><span class="t">8′ 圈意境</span></div>
+  <div class="body">
+    <h2>美感要落到句子上</h2>
+    <p class="sub">教师范读第4段，全班齐读。独立圈两处语句，旁边写一个词：优雅／朦胧／幽静。同桌互说一句，不讨论。</p>
+    <div class="rv"><div class="ask">▸ 点击出示：可以圈哪里？说出你圈的那句里哪个词在起作用。</div><div class="ans">第4段"叶子出水很高，像亭亭的舞女的裙"——<em>亭亭</em>写优雅；第5段"仿佛在牛乳中洗过一样，又像笼着轻纱的梦"——<em>洗、笼</em>写朦胧；第4段"叶子与花也有一丝的颤动……霎时传过荷塘那边去了"——<em>一丝的颤动</em>写静中之幽。<br>同一句可容不同理解，但要指出不同的词。</div></div>
+    <div class="panel"><p style="font-size:30px">判定只看两样：<b>有原句</b>＋<b>有一个美感词</b>。只写"很美"要补。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第一课时 · 环节 1-3</span><span class="t">7′ 教师短讲 ≤4′</span></div>
+  <div class="body">
+    <h2>泻、浮、洗、笼：换一个词行不行？</h2>
+    <p class="yuan sm">"月光如流水一般，静静地泻在这一片叶子和花上。"——第5段</p>
+    <div class="rv"><div class="ask">▸ 点击出示：四个动词各差在哪？</div><div class="ans">
+      <b>泻</b>＝像水一样无声流下（动）；"照"只是光线到达（静）。<br>
+      <b>浮</b>＝雾轻轻升起；"升"太用力。<br>
+      <b>洗</b>＝在牛乳中浸过（柔）；"泡"太重。<br>
+      <b>笼</b>＝轻纱罩住（朦胧）；"盖"太实。
+    </div></div>
+    <p class="sub">追问：换掉以后，月光是动的还是静的？回读原句。</p>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第一课时 · 环节 1-3</span><span class="t">2′ 动笔</span></div>
+  <div class="body">
+    <h2>选一个动词，写一句差在哪</h2>
+    <div class="panel">
+      <p class="yuan">把"<span class="blank">泻</span>"换成"<span class="blank">　　</span>"，差在<span class="write"></span></p>
+      <p class="yuan" style="margin-top:20px">原句里这个词让我看见：<span class="write"></span></p>
+    </div>
+    <div class="conc"><span class="tag">达标　</span>说出<b>流动／轻／柔／朦胧</b>之一的具体差异。只说"更生动"不算，重选一个词再写。</div>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第一课时 · 环节 1-4</span><span class="t">7′ 教师短讲 ≤3′</span></div>
+  <div class="body">
+    <h2>鼻子闻到的，怎么变成耳朵听到的？</h2>
+    <p class="yuan sm">"缕缕清香，仿佛远处高楼上渺茫的歌声似的。"——第4段</p>
+    <div class="rv"><div class="ask">▸ 点击出示：两处各把什么写成了什么？</div><div class="ans">"清香……渺茫的歌声"＝<em>嗅觉 → 听觉</em>，用若有若无的远处歌声写清香的淡；"光与影……梵婀玲上奏着的名曲"＝<em>视觉 → 听觉</em>，用旋律的和谐写光影交错。<br>两处都有比喻，但关键是<b>感觉转换</b>。</div></div>
+    <p class="sub">追问：如果只写"清香很好闻"，少了什么？</p>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第一课时 · 环节 1-4</span><span class="t">3′ 动笔</span></div>
+  <div class="body">
+    <h2>把感觉转换写成一句</h2>
+    <div class="panel">
+      <p class="yuan">"<span class="write" style="min-width:420px"></span>"把<span class="blank">　　</span>写成了<span class="blank">　　</span>，让我想到<span class="write" style="min-width:280px"></span>。</p>
+    </div>
+    <div class="conc"><span class="tag">达标　</span>填出"哪种感觉 → 哪种感觉"＋一句自己的联想。只写"比喻"要重填。</div>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第一课时 · 环节 1-5</span><span class="t">10′ 独立取证</span></div>
+  <div class="body">
+    <h2>不用标签，用句子</h2>
+    <p class="sub">自己在第4—6段圈一处修辞句，写："把什么写成什么＋它让我看到／想到什么"。</p>
+    <div class="panel">
+      <p class="yuan">我圈的原句：<span class="write" style="min-width:540px"></span></p>
+      <p class="yuan" style="margin-top:16px">它把<span class="blank">　　</span>写成了<span class="blank">　　</span>，让我<span class="write" style="min-width:320px"></span>。</p>
+    </div>
+    <div class="conc"><span class="tag">三看　</span>有原句、有感觉转换或词的效果、有自己的一句联想。<b>只写"比喻／通感／借景抒情"判未达标。</b></div>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第一课时 · 环节 1-6</span><span class="t">4′ 收束</span></div>
+  <div class="body">
+    <h2>哪个词让荷塘"活"起来？</h2>
+    <p class="sub">写一句自己的话，交任务单。请一位同学补板书左列一处——写完才算这一课时收尾。</p>
+    <div class="rv"><div class="ask">▸ 点击出示：这句话合格的样子（不是标准答案）</div><div class="ans">要指到一个具体的词，并说出它在做什么。比如"'泻'让月光像水一样流下来，荷塘就不静了"；"'一丝的颤动'让荷塘在静里透出一点动"——换你自己的词，也从原句里找。</div></div>
+    <p class="sub">提示：第1课时收束后擦主板书，只留顶端核心问题行与副板书窄栏。</p>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第二课时 · 路线</span><span class="t">40 分钟</span></div>
+  <div class="body">
+    <h2>情绪怎样进到景里，我怎样写一句评点</h2>
+    <div class="flow">
+      <span class="step"><b>2-1</b> 4′ 复认起点</span>
+      <span class="step"><b>2-2</b> 10′ 情绪链</span>
+      <span class="step"><b>2-3</b> 8′ 叠词</span>
+    </div>
+    <div class="flow">
+      <span class="step"><b>2-4</b> 12′ 当堂评点</span>
+      <span class="step"><b>2-5</b> 4′ 新白描迁移</span>
+      <span class="step"><b>2-6</b> 2′ 收束</span>
+    </div>
+    <p class="sub">2-4 的 10 分钟独立写作不动。时间紧，压短讲、压口头小结，不压评点。</p>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第二课时 · 环节 2-1</span><span class="t">4′ 复认起点</span></div>
+  <div class="body">
+    <h2>上节课圈的"不宁静"，走到哪儿了？</h2>
+    <p class="yuan">"这几天心里颇不宁静。"——第1段</p>
+    <p class="yuan" style="margin-top:16px">"但热闹是它们的，我什么都没有。"——第6段</p>
+    <div class="gap"></div>
+    <p class="sub">齐读这两句，圈出情绪词。能圈出"不宁静""热闹""我什么都没有"，就有连链的起点。</p>
+    <div class="stamp">注意：这句话在第6段，不在第7段。第7段是采莲联想。</div>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第二课时 · 环节 2-2</span><span class="t">10′ 教师短讲 ≤5′</span></div>
+  <div class="body">
+    <h2>连情绪链：热闹是谁的？"我"呢？</h2>
+    <div class="rv"><div class="ask">▸ 点击出示：情绪走过哪几站？</div><div class="ans">
+      <b>不宁静</b>（第1段）→ <b>独处的妙处</b>（第3段）→ <b>淡淡的喜悦</b>（第4—5段）→ <span class="warn">"热闹是它们的，我什么都没有"（第6段，落寞）</span>→ <b>到底惦着江南</b>（第8段）。<br>
+      教材短文说得很清楚：<em>忧愁虽然还在，但心头平添了一份淡淡的喜悦</em>——不是"由忧转喜"。
+    </div></div>
+    <div class="conc"><span class="tag">这一站不能省　</span>第6段的"但"字把热闹和"我什么都没有"分开。既然已经喜悦了，为什么还要说这句？回读第6段。</div>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第二课时 · 环节 2-2</span><span class="t">4′ 动笔</span></div>
+  <div class="body">
+    <h2>在任务单上连出你的情绪链</h2>
+    <div class="panel">
+      <p class="yuan">心里颇不宁静 → <span class="blank">　　</span> → <span class="blank">　　</span> → <span class="warn">"热闹是它们的，我什么都没有"</span> → <span class="blank">　　</span></p>
+      <p class="yuan" style="margin-top:18px">第6段是哪一站，我的依据是：<span class="write" style="min-width:520px"></span></p>
+    </div>
+    <p class="sub">"惦着江南"允许多种解释，但要引原句；不能坐实成"单纯思乡"。</p>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第二课时 · 环节 2-3</span><span class="t">8′ 支架 ≤2′</span></div>
+  <div class="body">
+    <h2>叠词不是堆砌</h2>
+    <p class="sub">"曲曲折折""田田""亭亭""脉脉"删掉行不行？换词支架：</p>
+    <div class="rv"><div class="ask">▸ 点击出示：删掉以后少了什么？</div><div class="ans">
+      <b>曲曲折折</b>→曲折：写出荷塘边的蜿蜒，节奏也慢下来。<br>
+      <b>田田、亭亭</b>→一片、高：写出叶子连片与挺拔。<br>
+      <b>脉脉</b>→静静：流水含情，不只是安静。<br>
+      删掉后描摹变粗、意境变直。
+    </div></div>
+    <p class="sub">追问：删掉后，荷塘是清楚了还是模糊了？</p>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第二课时 · 环节 2-4</span><span class="t">12′ 当堂写，当堂收</span></div>
+  <div class="body">
+    <h2>写约 150 字评点：选你最能说清楚的一段</h2>
+    <div class="panel">
+      <p class="yuan">① 我评的是"<span class="write" style="min-width:420px"></span>"这一句。</p>
+      <p class="yuan" style="margin-top:12px">② 它把<span class="blank">　　</span>写成<span class="blank">　　</span>／用<span class="blank">　　</span>这个词，让我看见<span class="write" style="min-width:260px"></span>。</p>
+      <p class="yuan" style="margin-top:12px">③ 如果删掉<span class="blank">　　</span>，就少了<span class="write" style="min-width:300px"></span>。</p>
+    </div>
+    <p class="sub">三句是支架，不是标准答案。写得出自己的解释，可以不受框架限制。<b>10 分钟独立写，不留课后。</b></p>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第二课时 · 环节 2-4</span><span class="t">写完自查</span></div>
+  <div class="body">
+    <h2>评点合格的三看</h2>
+    <div class="rv"><div class="ask">▸ 点击出示：交单前自己先查</div><div class="ans">
+      一看<b>有没有原句</b>；二看<b>有没有说清词句的效果</b>；三看<b>有没有自己的一句解释</b>。<br>
+      只抄句子不下结论、只写"很美"、复述老师的讲法——都要补一处词句效果，保留初稿对照。
+    </div></div>
+    <div class="conc"><span class="tag">追问　</span>你评的这句里，哪个词最不能换？答得出来，这则评点就立住了。</div>
+  </div>
+</section>
+
+<section>
+  <div class="hd"><span class="ph">第二课时 · 环节 2-5</span><span class="t">4′ 口头迁移</span></div>
+  <div class="body">
+    <h2>换一段新文字，还能读出来吗</h2>
+    <div class="panel"><p class="yuan">"晚自修前，操场边的香樟把影子铺在跑道上，风一过，影子碎成一地。"</p></div>
+    <p class="sub">圈一处词句，口头说：它带出什么感受？凭哪个词？指名 3 人。</p>
+    <div class="conc"><span class="tag">达标　</span>指认具体词句＋说出感受＋<b>不套标签</b>。追问："哪个字让你有这个感觉？"</div>
+  </div>
+</section>
+
+<section class="cover">
+  <div class="moon"></div>
+  <div class="hd"><span class="ph">全课收束</span><span class="t">2-6 · 2′</span></div>
+  <div class="body">
+    <div class="kicker">最后一笔归学生</div>
+    <h1 style="font-size:62px;line-height:1.4">美不是"很美"，<br>是具体词句做出来的；<br>情绪也不是转喜——<br>不安被暂时安放，还会露底。</h1>
+    <div class="gap"></div>
+    <p class="sub">交任务单。请一位同学上台，用自己的话补板书最后一笔。</p>
+  </div>
+  <div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div>
+</section>
+
+</div></div>
+<div id="edges"><i data-d="-1"></i><i data-d="1"></i></div>
+<div id="dots"></div>
+<div id="tip"></div>
+<div id="counter"></div>
+
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('#canvas > section'));
+  var idx = 0, total = sections.length;
+  var dots = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var canvas = document.getElementById('canvas');
+
+  sections.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.title = '第 ' + (i+1) + ' 页';
+    b.addEventListener('click', function(){ show(i); });
+    dots.appendChild(b);
+  });
+
+  function show(i){
+    idx = Math.max(0, Math.min(total-1, i));
+    sections.forEach(function(s, j){ s.classList.toggle('active', j === idx); });
+    Array.prototype.slice.call(dots.children).forEach(function(d, j){ d.classList.toggle('on', j === idx); });
+    counter.textContent = (idx+1) + ' / ' + total;
+    try { location.hash = 'p' + (idx+1); } catch(e){}
+  }
+  window.go = function(d){ show(idx + d); };
+
+  function fit(){
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    canvas.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(total-1); }
+    else if (e.key.toLowerCase() === 'p') { window.print(); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#edges i'), function(el){
+    el.addEventListener('click', function(){ go(parseInt(el.getAttribute('data-d'),10)); });
+  });
+  document.addEventListener('click', function(e){
+    var rv = e.target.closest('.rv');
+    if (rv) { rv.classList.toggle('on'); }
+  });
+
+  var m = /^#p(\d+)$/.exec(location.hash);
+  show(m ? Math.max(0, parseInt(m[1],10)-1) : 0);
+})();
+</script>
+<script src="../../../../assets/js/whiteboard-launcher.js"></script>
+</body>
+</html>
